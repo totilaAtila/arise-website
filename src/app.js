@@ -2,7 +2,9 @@
 import { translations, LANGS, detectLang, storeLang, PERMISSION_CODES } from './i18n/index.js';
 
 const CONFIG = {
-  play: 'https://play.google.com/store/apps/details?id=com.arise.alarm',
+  // The referrer tag makes visits from this site show up as "website" in Play Console
+  // (Store listings → Acquire → UTM source).
+  play: 'https://play.google.com/store/apps/details?id=com.arise.alarm&referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dhomepage',
   email: 'ariseapplicationsupport@gmail.com',
   version: '1.0',
   updated: '2026',
