@@ -11,20 +11,25 @@ const CONFIG = {
 };
 
 const GALLERY_SRCS = [
-  'assets/screenshots/HomeScreen.png', 'assets/screenshots/MultipleAlarms.jpg',
+  'assets/screenshots/HomeEmber.jpg', 'assets/screenshots/HomeBlueHour.jpg',
   'assets/screenshots/AlarmSelect.png', 'assets/screenshots/LockScreenAlarm.jpg',
   'assets/screenshots/clock.jpg', 'assets/screenshots/Timer.jpg',
   'assets/screenshots/Stopwatch2.jpg', 'assets/screenshots/OceanTheme.png',
   'assets/screenshots/GreenCustomTheme.png', 'assets/screenshots/RingTonesFilePicker.png',
   'assets/screenshots/WorldClock.jpg', 'assets/screenshots/ThemeEditor.jpg',
-  'assets/screenshots/Settings.jpg', 'assets/screenshots/AlarmRinging.jpg',
+  'assets/screenshots/Settings.jpg', 'assets/screenshots/RingEmber.jpg',
   'assets/screenshots/AlarmSound.jpg',
 ];
 const THEME_SHOTS = [
-  ['assets/screenshots/AlarmsSunrise.jpg', 'Sunrise'],
-  ['assets/screenshots/AlarmsAurora.jpg', 'Aurora'],
-  ['assets/screenshots/AlarmsOcean.jpg', 'Ocean'],
-  ['assets/screenshots/AlarmsBlack.jpg', 'Black'],
+  'assets/screenshots/HomeEmber.jpg', 'assets/screenshots/HomeJellyfish.jpg',
+  'assets/screenshots/HomeBlueHour.jpg', 'assets/screenshots/HomeNorthernLights.jpg',
+  'assets/screenshots/HomeFjord.jpg', 'assets/screenshots/HomeLavender.jpg',
+]; // names: theme_names in every language file, as the app shows them
+// One per entry of who[]; the class picks the panel's colours, taken from the theme in the picture.
+const MORNINGS = [
+  ['gentle', 'assets/screenshots/HomeFirstLight.jpg'],
+  ['heavy', 'assets/screenshots/WakeTask.jpg'],
+  ['yours', 'assets/screenshots/RingJellyfish.jpg'],
 ];
 
 /* ---------- Icons ---------- */
@@ -36,6 +41,7 @@ const ICONS = {
   volume: [['path', { d: 'M11 5 6 9H2v6h4l5 4z' }], ['path', { d: 'M15.5 8.5a5 5 0 0 1 0 7' }], ['path', { d: 'M19 5a10 10 0 0 1 0 14' }]],
   sunrise: [['path', { d: 'M12 2v3' }], ['path', { d: 'm5.6 6.6 1.4 1.4' }], ['path', { d: 'm17 8 1.4-1.4' }], ['path', { d: 'M2 13h2' }], ['path', { d: 'M20 13h2' }], ['path', { d: 'M2 18h20' }], ['path', { d: 'M22 22H2' }], ['path', { d: 'M6 18a6 6 0 0 1 12 0' }]],
   hand: [['path', { d: 'M18 11.5V9a2 2 0 0 0-4 0v2' }], ['path', { d: 'M14 10V7a2 2 0 0 0-4 0v5' }], ['path', { d: 'M10 10.5V9a2 2 0 0 0-4 0v5' }], ['path', { d: 'M18 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-6.3-4L5 14' }]],
+  sum: [['rect', { x: 4, y: 3, width: 16, height: 18, rx: 2 }], ['path', { d: 'M12 7v4' }], ['path', { d: 'M10 9h4' }], ['path', { d: 'M9 15h6' }], ['path', { d: 'M9 18h6' }]],
   shield: [['path', { d: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' }]],
   timer: [['circle', { cx: 12, cy: 13, r: 8 }], ['path', { d: 'M12 9v4' }], ['path', { d: 'M9 2h6' }], ['path', { d: 'M17 5l2-2' }]],
   stopwatch: [['circle', { cx: 12, cy: 13, r: 8 }], ['path', { d: 'M12 9v4l2 2' }], ['path', { d: 'M9 2h6' }]],
@@ -203,8 +209,16 @@ function renderLists() {
   $('#privacy-grid').innerHTML = (t.cards || []).map((c) => cardHTML(c[0], c[1], c[2])).join('');
   $('#policy-grid').innerHTML = (t.cards || []).map((c) => cardHTML(c[0], c[1], c[2])).join('');
 
-  $('#themes-row').innerHTML = THEME_SHOTS.map(([src, label]) =>
-    `<div class="theme-item"><div class="phone phone--theme"><img src="${src}" alt="${label} theme" /></div><span class="theme-label">${label}</span></div>`).join('');
+  $('#themes-row').innerHTML = THEME_SHOTS.map((src, i) => {
+    const label = (t.theme_names || [])[i] || '';
+    return `<div class="theme-item"><div class="phone phone--theme"><img src="${src}" alt="" loading="lazy" /></div><span class="theme-label">${label}</span></div>`;
+  }).join('');
+
+  $('#mornings-list').innerHTML = (t.who || []).map(([title, text, points], i) =>
+    `<article class="morning morning--${MORNINGS[i][0]}">
+      <div class="morning-text"><h3 class="serif">${title}</h3><p>${text}</p><ul>${points.map((p) => `<li>${p}</li>`).join('')}</ul></div>
+      <div class="phone morning-phone"><img src="${MORNINGS[i][1]}" alt="" loading="lazy" /></div>
+    </article>`).join('');
 
   const compact = narrow.matches;
   $('#feature-groups').innerHTML = (t.groups || []).map((g, gi) => {
@@ -242,7 +256,8 @@ function renderGallery() {
 }
 
 function renderStaticRefs() {
-  $('#cta-play').href = CONFIG.play;
+  $$('.js-play').forEach((a) => { a.href = CONFIG.play; });
+  $('#film-video').setAttribute('aria-label', t.film_label || '');
   $('#pp-version').textContent = CONFIG.version;
   $('#pp-updated').textContent = CONFIG.updated;
   $('#pp-contact-mail').href = 'mailto:' + CONFIG.email;

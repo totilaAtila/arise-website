@@ -9,19 +9,28 @@ hero_pill: 'Ceas cu alarmă offline pentru Android',
 hero_title_a: 'Trezește-te blând.', hero_title_b: 'Rămâi în control.',
 hero_sub: 'Un ceas cu alarmă pentru Android cu trezire treptată, teme personalizabile, cronometru și temporizator. Fără cont, fără urmărire — totul rămâne pe dispozitivul tău.',
 cta_play: 'Instalează din Google Play',
-hero_note: 'Gratuit pentru toți. Funcționează complet offline.',
+hero_note: 'Gratuit. Fără reclame, fără abonament, fără cont.',
 qp_alarms: 'Alarme multiple', qp_themes: 'Teme personalizate', qp_volume: 'Volum gradual', qp_privacy: 'Fără urmărire',
+
+    who_title: 'Cum arată dimineața ta?', who_sub: 'O singură aplicație gratuită, trei feluri de a te da jos din pat.',
+    who: [
+        ['Dacă alarmele te sperie', 'Sunetul începe aproape în șoaptă și crește puțin câte puțin, iar ecranul se luminează ca la răsărit.', ['Melodii calme, compuse pentru Arise', 'Tu alegi cât de lent crește sunetul', 'Un buton mare de amânare, ușor de nimerit pe jumătate adormit']],
+        ['Dacă nu te trezește nimic', 'Alarma se oprește abia după ce faci ceva care chiar te trezește.', ['Rezolvi trei adunări, scuturi telefonul sau atingi numerele în ordine', 'Un cocoș greu de ignorat', 'Urcă până la volumul maxim al alarmei']],
+        ['Dacă îți place să arate bine', 'Tema ta e acolo și când pui alarma, și când te trezește.', ['21 de teme gata de folosit', 'Culorile tale, alese de la zero sau dintr-o fotografie', 'Bule de sticlă sau de aer, care urcă prin apă']],
+    ],
+    film_title: 'Vezi-o în 36 de secunde.', film_sub: 'Făcut cu ecrane reale din aplicație.', film_label: 'Clip de prezentare Arise',
+    theme_names: ['Jar', 'Meduză', 'Ora albastră', 'Aurora boreală', 'Fiord', 'Lavandă'],
 
 why_eyebrow: 'Prezentare', why_title: 'Construit pentru dimineața ta.', why_sub: 'Esențialul, fără zgomot.',
 why: [
 ['sunrise', 'Trezire treptată', 'Volumul și tema cresc lent, așa că alarma te trezește ușor, fără să te sperie.'],
-['music', 'Sunetele alese de tine', 'Alege dintre tonurile incluse sau orice fișier audio de pe dispozitiv, câte unul pentru fiecare alarmă.'],
+['music', 'Sunetele alese de tine', 'Douăsprezece tonuri incluse sau orice fișier audio de pe dispozitiv, câte unul pentru fiecare alarmă.'],
 ['palette', 'Teme pe gustul tău', 'Gradienți presetați sau o temă creată de tine, pe trei zone de culoare.'],
 ['globe', 'Limba ta', '19 limbi, de la engleză la japoneză — schimbă oricând.'],
 ],
 
 gallery_eyebrow: 'Galerie', gallery_title: 'O privire înăuntru.', gallery_sub: 'Alarmele, temele și instrumentele așa cum apar pe telefon.',
-themes_eyebrow: 'Teme', themes_title: 'O aplicație, orice stare.', themes_sub: 'Presetări precum Classic, Aurora, Sunrise, Ocean, Green și Black — sau creează-ți propria temă.',
+themes_eyebrow: 'Teme', themes_title: 'O aplicație, orice stare.', themes_sub: 'Cincisprezece teme noi în Colecția Arise, șase clasice și oricâte vrei create de tine.',
 gallery_prev: 'Înapoi', gallery_next: 'Înainte',
 shots: [
 ['Ecran principal', 'Alarmele tale dintr-o privire, peste un gradient viu.'],
@@ -45,9 +54,11 @@ features_eyebrow: 'Funcții', features_title: 'Totul, într-un singur loc.', fea
 groups: [
 ['Trezire inteligentă', [
 ['bell', 'Alarme multiple', 'Creează și gestionează câte alarme ai nevoie.'],
-['music', 'Tonuri incluse', 'Un set de sunete de alarmă gata de folosit.'],
+['music', 'Tonuri incluse', 'Unsprezece melodii, de la o cutiuță muzicală la un ukulele vesel, și un cocoș.'],
 ['fileMusic', 'Fișier audio propriu', 'Folosește orice fișier audio de pe dispozitiv ca ton.'],
 ['sparkles', 'Ton pentru fiecare alarmă', 'Atribuie un sunet diferit fiecărei alarme.'],
+['sum', 'Sarcină de trezire', 'Trei adunări, o scuturare zdravănă sau numere în ordine, înainte ca alarma să se oprească.'],
+['bell', 'Cocoșul', 'Pentru diminețile în care o melodie calmă nu e de ajuns.'],
 ]],
 ['Dimineți blânde', [
 ['volume', 'Volum gradual', 'Sunetul crește treptat, de la încet la maxim.'],
@@ -62,8 +73,8 @@ groups: [
 ['hand', 'Navigare prin glisare', 'Treci între ceas, temporizator și cronometru cu o glisare.'],
 ]],
 ['Fă-l al tău', [
-['palette', 'Teme presetate', 'Mai multe presetări de gradient din care poți alege.'],
-['sparkles', 'Editor de teme', 'Creează-ți temele cu control live pentru lumină, culoare, dimensiune și sticlă.'],
+['palette', 'Teme presetate', '21 de teme din care poți alege, pentru orice stare.'],
+['sparkles', 'Editor de teme', 'Creează-ți temele și vezi pe loc cum se schimbă lumina, culoarea, mărimea și bulele.'],
 ['palette', 'Trei zone de culoare', 'Setează partea de sus, mijloc și jos a gradientului.'],
 ['settings', 'Reglaj fin', 'Ajustează fiecare culoare până arată exact cum vrei.'],
 ['calendar', 'Format oră', '12 sau 24 de ore, cum preferi.'],
@@ -90,7 +101,8 @@ cards: [
 
 faq_eyebrow: 'Întrebări', faq_title: 'Întrebări și răspunsuri.', faq_sub: 'Ce se întreabă cel mai des.',
 faqs: [
-['Aplicația este gratuită?', 'Da. Toate funcțiile sunt gratuite.'],
+['Aplicația este gratuită?', 'Da. Toate funcțiile sunt gratuite, fără reclame și fără abonament.'],
+['Nu mă trezesc la alarmă. Mă ajută?', 'Alege cocoșul și pornește o sarcină de trezire. Alarma sună până când rezolvi trei adunări, scuturi telefonul sau atingi numerele în ordine. Amânarea merge oricând.'],
 ['De unde o pot descărca?', 'Din Google Play.'],
 ['Funcționează offline?', 'Da. Arise rulează complet offline și nu are nevoie de cont.'],
 ['Alarmele sună în modul Nu deranja?', 'Da. Alarmele sunt setate să sune și în modul Nu deranja.'],

@@ -9,19 +9,28 @@ hero_pill: 'Budzik offline dla Androida',
 hero_title_a: 'Budź się łagodnie.', hero_title_b: 'Miej kontrolę.',
 hero_sub: 'Budzik dla Androida ze stopniowym budzeniem, własnymi motywami, minutnikiem i stoperem. Bez konta, bez śledzenia — wszystko zostaje na Twoim urządzeniu.',
 cta_play: 'Zainstaluj z Google Play',
-hero_note: 'Darmowy dla każdego. Działa w pełni offline.',
+hero_note: 'Za darmo. Bez reklam, bez abonamentu, bez konta.',
 qp_alarms: 'Wiele alarmów', qp_themes: 'Własne motywy', qp_volume: 'Stopniowa głośność', qp_privacy: 'Bez śledzenia',
+
+    who_title: 'Jaki jest Twój poranek?', who_sub: 'Jedna darmowa aplikacja, trzy sposoby na wstanie z łóżka.',
+    who: [
+        ['Jeśli budzik Cię zrywa', 'Dźwięk zaczyna się prawie niesłyszalnie i powoli narasta, a ekran jaśnieje jak o wschodzie słońca.', ['Spokojne melodie skomponowane dla Arise', 'Ty decydujesz, jak wolno robi się głośniej', 'Duży przycisk drzemki, łatwy do trafienia w półśnie']],
+        ['Jeśli nic Cię nie budzi', 'Alarm milknie dopiero wtedy, gdy zrobisz coś, co naprawdę Cię obudzi.', ['Rozwiąż trzy dodawania, potrząśnij telefonem lub dotknij liczb po kolei', 'Kogut, którego trudno zignorować', 'Narasta do pełnej głośności alarmu']],
+        ['Jeśli liczy się wygląd', 'Twój motyw jest z Tobą, gdy ustawiasz alarm i gdy Cię budzi.', ['21 gotowych motywów', 'Twoje kolory, wybrane od zera albo ze zdjęcia', 'Bąbelki ze szkła albo z powietrza, które unosi się w wodzie']],
+    ],
+    film_title: 'Zobacz w 36 sekund.', film_sub: 'Z prawdziwymi ekranami aplikacji.', film_label: 'Klip promocyjny Arise',
+    theme_names: ['Żar', 'Meduza', 'Niebieska godzina', 'Zorza polarna', 'Fiord', 'Lawenda'],
 
 why_eyebrow: 'Przegląd', why_title: 'Stworzony dla Twojego poranka.', why_sub: 'To, co istotne, bez zbędnego szumu.',
 why: [
 ['sunrise', 'Stopniowe budzenie', 'Głośność i motyw narastają powoli, więc alarm łagodnie Cię budzi, zamiast zrywać.'],
-['music', 'Dźwięki, które wybierasz', 'Wybierz spośród wbudowanych dźwięków lub dowolnego pliku audio, osobno dla każdego alarmu.'],
+['music', 'Dźwięki, które wybierasz', 'Dwanaście wbudowanych dźwięków lub dowolny plik audio z urządzenia, osobno dla każdego alarmu.'],
 ['palette', 'Motywy dopasowane do Ciebie', 'Gotowe gradienty albo motyw stworzony przez Ciebie, w trzech strefach kolorów.'],
 ['globe', 'Twój język', '19 języków, od angielskiego po japoński — zmień w każdej chwili.'],
 ],
 
 gallery_eyebrow: 'Galeria', gallery_title: 'Spójrz do środka.', gallery_sub: 'Alarmy, motywy i narzędzia tak, jak wyglądają na telefonie.',
-themes_eyebrow: 'Motywy', themes_title: 'Jedna aplikacja, każdy nastrój.', themes_sub: 'Gotowe motywy: Classic, Aurora, Sunrise, Ocean, Green i Black — albo stwórz własny.',
+themes_eyebrow: 'Motywy', themes_title: 'Jedna aplikacja, każdy nastrój.', themes_sub: 'Piętnaście nowych motywów w Kolekcji Arise, sześć klasycznych i tyle własnych, ile chcesz.',
 gallery_prev: 'Wstecz', gallery_next: 'Dalej',
 shots: [
 ['Ekran główny', 'Twoje alarmy na pierwszy rzut oka, na żywym gradiencie.'],
@@ -45,9 +54,11 @@ features_eyebrow: 'Funkcje', features_title: 'Wszystko w jednym miejscu.', featu
 groups: [
 ['Inteligentne budzenie', [
 ['bell', 'Wiele alarmów', 'Twórz i zarządzaj dowolną liczbą alarmów.'],
-['music', 'Wbudowane dźwięki', 'Zestaw gotowych dźwięków alarmu.'],
+['music', 'Wbudowane dźwięki', 'Jedenaście melodii, od cichej pozytywki po wesołe ukulele, i kogut.'],
 ['fileMusic', 'Własny plik audio', 'Użyj dowolnego pliku audio jako dźwięku.'],
 ['sparkles', 'Dźwięk na alarm', 'Przypisz inny dźwięk do każdego alarmu.'],
+['sum', 'Zadanie na pobudkę', 'Trzy dodawania, porządne potrząśnięcie albo liczby po kolei, zanim alarm się wyłączy.'],
+['bell', 'Kogut', 'Na poranki, gdy spokojna melodia nie wystarcza.'],
 ]],
 ['Łagodne poranki', [
 ['volume', 'Stopniowa głośność', 'Dźwięk narasta od cichego do pełnego.'],
@@ -62,8 +73,8 @@ groups: [
 ['hand', 'Nawigacja gestem', 'Przechodź między zegarem, minutnikiem i stoperem gestem.'],
 ]],
 ['Dostosuj po swojemu', [
-['palette', 'Gotowe motywy', 'Kilka gotowych gradientów do wyboru.'],
-['sparkles', 'Edytor motywów', 'Twórz własne motywy z podglądem na żywo: światło, kolor, rozmiar i szkło.'],
+['palette', 'Gotowe motywy', '21 motywów do wyboru, na każdy nastrój.'],
+['sparkles', 'Edytor motywów', 'Twórz własne motywy i od razu patrz, jak zmieniają się światło, kolor, rozmiar i bąbelki.'],
 ['palette', 'Trzy strefy kolorów', 'Ustaw górę, środek i dół gradientu.'],
 ['settings', 'Precyzyjne dostrojenie', 'Dopasuj każdy kolor tak, jak chcesz.'],
 ['calendar', 'Format godziny', '12 lub 24 godziny, jak wolisz.'],
@@ -90,7 +101,8 @@ cards: [
 
 faq_eyebrow: 'FAQ', faq_title: 'Pytania i odpowiedzi.', faq_sub: 'To, o co pytają najczęściej.',
 faqs: [
-['Czy aplikacja jest darmowa?', 'Tak. Każda funkcja jest darmowa.'],
+['Czy aplikacja jest darmowa?', 'Tak. Każda funkcja jest darmowa, bez reklam i bez abonamentu.'],
+['Przesypiam budziki. Czy to mi pomoże?', 'Wybierz koguta i włącz zadanie na pobudkę. Alarm będzie dzwonił, aż rozwiążesz trzy dodawania, potrząśniesz telefonem lub dotkniesz liczb po kolei. Drzemka działa zawsze.'],
 ['Skąd mogę ją pobrać?', 'Z Google Play.'],
 ['Czy działa offline?', 'Tak. Arise działa w pełni offline i nie wymaga konta.'],
 ['Czy alarmy dzwonią w trybie Nie przeszkadzać?', 'Tak. Alarmy są ustawione tak, by dzwonić mimo trybu Nie przeszkadzać.'],

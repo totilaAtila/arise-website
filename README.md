@@ -64,6 +64,8 @@ single texts and **arrays** for repeating blocks:
 - `why[]`, `cards[]`  → `[iconName, title, text]`
 - `groups[]`          → `[groupTitle, [[iconName, title, text], …]]`
 - `shots[]`           → `[title, description]` (order matches `GALLERY_SRCS` in `app.js`)
+- `who[]`             → `[title, text, [point, …]]` (order matches `MORNINGS` in `app.js`)
+- `theme_names[]`     → theme names as the app shows them (order matches `THEME_SHOTS`)
 - `faqs[]`            → `[question, answer]`
 - `perms[]`           → purpose text (order matches `PERMISSION_CODES`)
 

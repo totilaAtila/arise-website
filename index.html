@@ -4,12 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#100b09" />
-<meta name="description" content="Arise is an offline Android alarm clock with gradual wake-ups, custom themes, a timer, a stopwatch and a world clock. Private, no tracking, no account." />
+<meta name="description" content="Free Android alarm clock: a gentle wake-up that slowly grows, wake-up tasks for heavy sleepers and 21 themes, or your own. No ads, no account, works offline." />
 <meta name="robots" content="index, follow" />
 <meta property="og:title" content="Arise — Alarm Clock for Android" />
-<meta property="og:description" content="A private, offline Android alarm clock. Gradual wake-ups, custom themes, timer, stopwatch, world clock." />
+<meta property="og:description" content="Free. Wake up gently, or solve three sums first if you sleep through everything. 21 themes, or your own. No ads, no account." />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="/assets/brand/icon_512.png" />
+<meta property="og:image" content="https://ariseapplication.vercel.app/assets/brand/share.jpg" />
+<meta property="og:url" content="https://ariseapplication.vercel.app/" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="/assets/brand/icon_512.png" />
 <link rel="apple-touch-icon" href="/assets/brand/icon_512.png" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -52,7 +54,7 @@
 <h1 class="serif"><span data-i18n="hero_title_a"></span><span class="accent" data-i18n="hero_title_b"></span></h1>
 <p class="hero-sub" data-i18n="hero_sub"></p>
 <div class="cta-row">
-<a class="btn btn-primary" id="cta-play" target="_blank" rel="noopener"><span class="i" data-icon="download"></span> <span data-i18n="cta_play"></span></a>
+<a class="btn btn-primary js-play" target="_blank" rel="noopener"><span class="i" data-icon="download"></span> <span data-i18n="cta_play"></span></a>
 </div>
 <p class="note" data-i18n="hero_note"></p>
 <div class="qp" id="quick-points"></div>
@@ -60,9 +62,28 @@
 <div class="hero-device">
 <div class="wrap">
 <div class="glow" aria-hidden="true"></div>
-<div class="phone phone--hero"><img src="assets/screenshots/HomeScreen.png" alt="Arise home screen" /></div>
+<div class="phone phone--hero"><img src="assets/screenshots/HomeFirstLight.jpg" alt="Arise home screen" /></div>
 </div>
 </div>
+</section>
+
+<section class="section" id="mornings">
+<div class="heading">
+<h2 class="serif h2" data-i18n="who_title"></h2>
+<p class="lead" data-i18n="who_sub"></p>
+</div>
+<div class="mornings" id="mornings-list"></div>
+</section>
+
+<section class="section section--tight" id="film">
+<div class="heading">
+<h2 class="serif h2" data-i18n="film_title"></h2>
+<p class="lead" data-i18n="film_sub"></p>
+</div>
+<video class="film" id="film-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/video/arise-poster.jpg">
+<source src="assets/video/arise.mp4" type="video/mp4" />
+</video>
+<div class="film-cta"><a class="btn btn-primary js-play" target="_blank" rel="noopener"><span class="i" data-icon="download"></span> <span data-i18n="cta_play"></span></a></div>
 </section>
 
 <section class="section" id="overview">

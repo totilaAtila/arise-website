@@ -9,19 +9,28 @@ export default {
     hero_title_a: 'Sanft aufwachen.', hero_title_b: 'Alles im Griff.',
     hero_sub: 'Ein Wecker für Android mit sanftem Aufwachen, eigenen Designs, Timer und Stoppuhr. Kein Konto, kein Tracking — alles bleibt auf deinem Gerät.',
     cta_play: 'Von Google Play installieren',
-    hero_note: 'Kostenlos für alle. Funktioniert komplett offline.',
+    hero_note: 'Kostenlos. Keine Werbung, kein Abo, kein Konto.',
     qp_alarms: 'Mehrere Alarme', qp_themes: 'Eigene Designs', qp_volume: 'Langsam lauter', qp_privacy: 'Kein Tracking',
+
+    who_title: 'Wie sieht dein Morgen aus?', who_sub: 'Eine kostenlose App, drei Wege aus dem Bett.',
+    who: [
+        ['Wenn Wecker dich aufschrecken', 'Der Ton beginnt fast lautlos und wird nach und nach lauter, während der Bildschirm wie ein Sonnenaufgang heller wird.', ['Ruhige Melodien, eigens für Arise komponiert', 'Du bestimmst, wie langsam es lauter wird', 'Eine große Schlummertaste, auch im Halbschlaf leicht zu treffen']],
+        ['Wenn dich nichts wach bekommt', 'Der Alarm geht erst aus, wenn du etwas getan hast, das dich wirklich weckt.', ['Löse drei Aufgaben, schüttle das Handy oder tippe die Zahlen der Reihe nach an', 'Ein Hahn, den man kaum überhört', 'Steigert sich bis zur vollen Weckerlautstärke']],
+        ['Wenn es auch schön sein soll', 'Dein Design ist da, wenn du den Alarm stellst und wenn er dich weckt.', ['21 fertige Designs', 'Deine eigenen Farben, frei gewählt oder aus einem Foto', 'Blasen aus Glas oder aus Luft, die im Wasser aufsteigt']],
+    ],
+    film_title: 'In 36 Sekunden gezeigt.', film_sub: 'Mit echten Bildern aus der App.', film_label: 'Arise-Werbeclip',
+    theme_names: ['Glut', 'Qualle', 'Blaue Stunde', 'Polarlicht', 'Fjord', 'Lavendel'],
 
     why_eyebrow: 'Überblick', why_title: 'Gemacht für deinen Morgen.', why_sub: 'Das Wesentliche, ohne Ballast.',
     why: [
           ['sunrise', 'Sanftes Aufwachen', 'Der Ton wird langsam lauter, das Design heller — so weckt dich der Alarm, statt dich aufzuschrecken.'],
-          ['music', 'Klänge deiner Wahl', 'Wähle einen mitgelieferten Ton oder eine beliebige Audiodatei auf deinem Gerät — für jeden Alarm einen anderen.'],
+          ['music', 'Klänge deiner Wahl', 'Zwölf mitgelieferte Töne oder eine beliebige Audiodatei auf deinem Gerät — für jeden Alarm einen anderen.'],
           ['palette', 'Designs, die passen', 'Fertige Farbverläufe oder ein Design, das du selbst gestaltest — über drei Farbzonen.'],
           ['globe', 'Deine Sprache', '19 Sprachen, von Englisch bis Japanisch — jederzeit umschaltbar.'],
         ],
 
     gallery_eyebrow: 'Galerie', gallery_title: 'Ein Blick hinein.', gallery_sub: 'Alarme, Designs und Funktionen, so wie sie auf deinem Handy aussehen.',
-    themes_eyebrow: 'Designs', themes_title: 'Eine App, jede Stimmung.', themes_sub: 'Vorlagen wie Classic, Aurora, Sunrise, Ocean, Green und Black — oder gestalte dein eigenes Design.',
+    themes_eyebrow: 'Designs', themes_title: 'Eine App, jede Stimmung.', themes_sub: 'Fünfzehn neue Designs in der Arise-Kollektion, sechs Klassiker und so viele eigene, wie du möchtest.',
     gallery_prev: 'Zurück', gallery_next: 'Weiter',
     shots: [
           ['Startbildschirm', 'Deine Alarme auf einen Blick, über lebendigem Farbverlauf.'],
@@ -45,9 +54,11 @@ export default {
     groups: [
           ['Intelligentes Wecken', [
                   ['bell', 'Mehrere Alarme', 'Erstelle und verwalte so viele Alarme, wie du brauchst.'],
-                  ['music', 'Mitgelieferte Töne', 'Eine Auswahl an Alarmtönen, sofort nutzbar.'],
+                  ['music', 'Mitgelieferte Töne', 'Elf Melodien, von der leisen Spieluhr bis zur fröhlichen Ukulele, und ein Hahn.'],
                   ['fileMusic', 'Eigene Audiodatei', 'Nutze jede beliebige Audiodatei als Alarmton.'],
                   ['sparkles', 'Ton pro Alarm', 'Weise jedem Alarm einen eigenen Klang zu.'],
+                  ['sum', 'Weckaufgabe', 'Drei Rechenaufgaben, kräftiges Schütteln oder Zahlen der Reihe nach, bevor der Alarm ausgeht.'],
+                  ['bell', 'Hahn', 'Für Morgen, an denen eine ruhige Melodie nicht reicht.'],
                 ]],
           ['Sanfte Morgen', [
                   ['volume', 'Ansteigende Lautstärke', 'Der Ton wird langsam lauter, bis zur vollen Lautstärke.'],
@@ -62,8 +73,8 @@ export default {
                   ['hand', 'Wischen zum Wechseln', 'Wechsle mit einem Wisch zwischen Uhr, Timer und Stoppuhr.'],
                 ]],
           ['Nach deinem Geschmack', [
-                  ['palette', 'Fertige Designs', 'Mehrere Farbverlauf-Vorlagen zur Auswahl.'],
-                  ['sparkles', 'Design-Editor', 'Gestalte eigene Designs mit Live-Reglern für Licht, Farbe, Größe und Glaseffekt.'],
+                  ['palette', 'Fertige Designs', '21 Designs zur Auswahl, für jede Stimmung.'],
+                  ['sparkles', 'Design-Editor', 'Gestalte eigene Designs und sieh sofort, wie sich Licht, Farbe, Größe und Blasen ändern.'],
                   ['palette', 'Drei Farbzonen', 'Lege den oberen, mittleren und unteren Farbton fest.'],
                   ['settings', 'Feinabstimmung', 'Passe jede Farbe an, bis sie genau stimmt.'],
                   ['calendar', 'Zeitformat', '12- oder 24-Stunden-Format, wie du magst.'],
@@ -90,7 +101,8 @@ export default {
 
     faq_eyebrow: 'FAQ', faq_title: 'Fragen & Antworten.', faq_sub: 'Was am häufigsten gefragt wird.',
     faqs: [
-          ['Ist die App kostenlos?', 'Ja. Jede Funktion ist kostenlos.'],
+          ['Ist die App kostenlos?', 'Ja. Jede Funktion ist kostenlos, ohne Werbung und ohne Abo.'],
+          ['Ich verschlafe jeden Wecker. Hilft mir das?', 'Wähle den Hahn und schalte eine Weckaufgabe ein. Der Alarm klingelt dann, bis du drei Aufgaben löst, das Handy schüttelst oder die Zahlen der Reihe nach antippst. Schlummern geht immer.'],
           ['Wo kann ich sie herunterladen?', 'Bei Google Play.'],
           ['Funktioniert sie offline?', 'Ja. Arise läuft komplett offline und braucht kein Konto.'],
           ['Klingeln Alarme bei „Bitte nicht stören“?', 'Ja. Alarme klingeln auch bei „Bitte nicht stören“.'],

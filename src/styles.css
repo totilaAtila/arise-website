@@ -184,6 +184,25 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .phone--gallery { width: min(72vw, 296px); }
 .phone--theme { border-width: 9px; border-radius: 32px; width: clamp(148px, 40vw, 206px); box-shadow: var(--shadow); }
 
+/* ---------- Three mornings ---------- */
+/* Each panel wears the colours of the theme on its phone, in both site themes. */
+.mornings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1240px; margin: 0 auto; }
+.morning { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; overflow: hidden; border-radius: 28px; padding: 34px 30px 0; color: #fff; }
+.morning--gentle { background: linear-gradient(180deg, #1d1a86 0%, #5f2183 48%, #a83a50 78%, #c4611f 100%); }
+.morning--heavy { background: linear-gradient(180deg, #0d0605 0%, #2b0c04 46%, #8a2f05 80%, #c9690a 100%); }
+.morning--yours { background: linear-gradient(180deg, #5d1f7a 0%, #24207f 45%, #10458f 76%, #15738f 100%); }
+.morning h3 { font-size: clamp(1.7rem, 2.5vw, 2.15rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 14px; text-wrap: balance; }
+.morning p { margin: 0 0 18px; line-height: 1.6; font-size: 1.05rem; }
+.morning ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.morning li { position: relative; padding-left: 20px; line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
+.morning li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: #ffcf7a; }
+.morning-phone { width: min(100%, 260px); aspect-ratio: 1080 / 1560; margin: 0 auto; border-bottom: 0; border-radius: 36px 36px 0 0; flex-shrink: 0; }
+.morning-phone img { object-position: top; }
+
+/* ---------- Film ---------- */
+.film { display: block; width: 100%; max-width: 1040px; height: auto; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 22px; background: #000; box-shadow: var(--shadow); }
+.film-cta { display: flex; justify-content: center; margin-top: 30px; }
+
 /* ---------- Cards ---------- */
 .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 1180px; margin: 0 auto; }
 .card { background: var(--card-grad); border: 1px solid var(--card-border); border-radius: 20px; padding: 26px; backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); box-shadow: var(--card-shadow), inset 0 1px 0 var(--gloss); transition: transform .25s ease, box-shadow .25s ease; }
@@ -193,7 +212,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .card p { color: var(--muted); line-height: 1.6; margin: 0; }
 
 /* ---------- Themes strip ---------- */
-.themes-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(16px, 3vw, 30px); max-width: 1060px; margin: 0 auto; }
+.themes-row { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(16px, 3vw, 30px); max-width: 740px; margin: 0 auto; }
 .theme-item { display: flex; flex-direction: column; align-items: center; gap: 13px; }
 .theme-label { font-weight: 700; font-size: 1.02rem; letter-spacing: .01em; }
 
@@ -306,6 +325,17 @@ h1, h2, h3, h4, p { margin-top: 0; }
   .cta-row, .qp { justify-content: center; }
   .hero-device { order: -1; margin-bottom: 6px; }
   .footer-main { grid-template-columns: 1fr; gap: 34px; }
+}
+@media (max-width: 980px) {
+  .mornings { grid-template-columns: 1fr; max-width: 760px; }
+  .morning { flex-direction: row; align-items: flex-end; }
+  .morning-text { padding-bottom: 34px; }
+  .morning-phone { width: 230px; margin: 0; }
+}
+@media (max-width: 640px) {
+  .morning { flex-direction: column; align-items: stretch; padding: 28px 22px 0; }
+  .morning-text { padding-bottom: 0; }
+  .morning-phone { margin: 0 auto; width: 220px; aspect-ratio: 1080 / 1300; }
 }
 /* Phones: the page is long, so trim the vertical rhythm and turn the theme strip
    into something you swipe instead of scroll past. */

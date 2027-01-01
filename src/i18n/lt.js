@@ -9,19 +9,28 @@ hero_pill: 'Android žadintuvas be interneto',
 hero_title_a: 'Kelkis švelniai.', hero_title_b: 'Viską valdai tu.',
 hero_sub: 'Android žadintuvas su laipsnišku žadinimu, individualiomis temomis, laikmačiu ir chronometru. Jokios paskyros, jokio sekimo — viskas lieka tavo įrenginyje.',
 cta_play: 'Įsidiek iš „Google Play“',
-hero_note: 'Nemokama visiems. Veikia visiškai be interneto.',
+hero_note: 'Nemokama. Be reklamų, be prenumeratos, be paskyros.',
 qp_alarms: 'Keli žadintuvai', qp_themes: 'Individualios temos', qp_volume: 'Laipsniškas garsumas', qp_privacy: 'Jokio sekimo',
+
+    who_title: 'Koks tavo rytas?', who_sub: 'Viena nemokama programėlė, trys būdai išlipti iš lovos.',
+    who: [
+        ['Jei žadintuvai tave išgąsdina', 'Garsas prasideda beveik tyliai ir po truputį stiprėja, o ekranas šviesėja kaip tekant saulei.', ['Ramios melodijos, sukurtos „Arise“', 'Pats pasirenki, kaip lėtai garsėja', 'Didelis snaudimo mygtukas, lengvai randamas pusiau miegant']],
+        ['Jei tavęs niekas nepažadina', 'Žadintuvas nutyla tik tada, kai padarai tai, kas tikrai pažadina.', ['Išspręsk tris sudėties veiksmus, papurtyk telefoną arba paliesk skaičius iš eilės', 'Gaidys, kurio sunku nepaisyti', 'Sustiprėja iki didžiausio žadintuvo garso']],
+        ['Jei tau svarbu, kaip atrodo', 'Tavo tema matoma ir nustatant žadintuvą, ir jam skambant.', ['21 paruošta tema', 'Tavo spalvos, parinktos laisvai arba iš nuotraukos', 'Stiklo burbulai arba vandenyje kylantis oras']],
+    ],
+    film_title: 'Pamatyk per 36 sekundes.', film_sub: 'Sukurta iš tikrų programėlės ekranų.', film_label: '„Arise“ pristatymo klipas',
+    theme_names: ['Žarijos', 'Medūza', 'Mėlynoji valanda', 'Šiaurės pašvaistė', 'Fjordas', 'Levanda'],
 
 why_eyebrow: 'Apžvalga', why_title: 'Sukurta tavo rytui.', why_sub: 'Tik tai, kas svarbu, be triukšmo.',
 why: [
 ['sunrise', 'Laipsniškas žadinimas', 'Garsumas pamažu stiprėja, o tema šviesėja, todėl žadintuvas pažadina švelniai, o ne išplėšia iš miego.'],
-['music', 'Tavo pasirinkti garsai', 'Rinkis iš integruotų melodijų arba bet kurio įrenginyje esančio garso failo ir kiekvienam žadintuvui priskirk kitą.'],
+['music', 'Tavo pasirinkti garsai', 'Dvylika integruotų melodijų arba bet kuris įrenginio garso failas, kiekvienam žadintuvui vis kitas.'],
 ['palette', 'Tau tinkančios temos', 'Paruošti gradientai arba tavo susikurta tema iš trijų spalvų zonų.'],
 ['globe', 'Tavo kalba', '19 kalbų, nuo anglų iki japonų — pakeisti gali bet kada.'],
 ],
 
 gallery_eyebrow: 'Galerija', gallery_title: 'Žvilgsnis į vidų.', gallery_sub: 'Žadintuvai, temos ir įrankiai — tokie, kokius matai savo telefone.',
-themes_eyebrow: 'Temos', themes_title: 'Viena programėlė, visos nuotaikos.', themes_sub: 'Paruoštos temos: Classic, Aurora, Sunrise, Ocean, Green ir Black — arba susikurk savo.',
+themes_eyebrow: 'Temos', themes_title: 'Viena programėlė, visos nuotaikos.', themes_sub: 'Penkiolika naujų temų „Arise“ kolekcijoje, šešios klasikinės ir tiek savo, kiek nori.',
 gallery_prev: 'Atgal', gallery_next: 'Pirmyn',
 shots: [
 ['Pagrindinis ekranas', 'Tavo žadintuvai vienu žvilgsniu gyvo gradiento fone.'],
@@ -45,9 +54,11 @@ features_eyebrow: 'Funkcijos', features_title: 'Viskas vienoje vietoje.', featur
 groups: [
 ['Išmanus žadinimas', [
 ['bell', 'Keli žadintuvai', 'Kurk ir tvarkyk tiek žadintuvų, kiek tau reikia.'],
-['music', 'Integruotos melodijos', 'Paruoštų žadintuvo garsų rinkinys.'],
+['music', 'Integruotos melodijos', 'Vienuolika melodijų, nuo tylios muzikinės dėžutės iki linksmos ukulelės, ir gaidys.'],
 ['fileMusic', 'Tavo garso failas', 'Naudok bet kurį įrenginio garso failą kaip melodiją.'],
 ['sparkles', 'Atskiros melodijos', 'Kiekvienam žadintuvui priskirk skirtingą garsą.'],
+['sum', 'Pabudimo užduotis', 'Trys sudėties veiksmai, geras papurtymas arba skaičiai iš eilės, kol žadintuvas išsijungs.'],
+['bell', 'Gaidys', 'Rytams, kai ramios melodijos neužtenka.'],
 ]],
 ['Švelnūs rytai', [
 ['volume', 'Laipsniškas garsumas', 'Garsumas pamažu didėja iki maksimalaus.'],
@@ -62,8 +73,8 @@ groups: [
 ['hand', 'Naršymas perbraukiant', 'Perjunk laikrodį, laikmatį ir chronometrą vienu perbraukimu.'],
 ]],
 ['Pritaikyk sau', [
-['palette', 'Paruoštos temos', 'Keletas gradientų temų, iš kurių gali rinktis.'],
-['sparkles', 'Temų redaktorius', 'Kurk savo temas su gyvais šviesos, spalvos, dydžio ir stiklo valdikliais.'],
+['palette', 'Paruoštos temos', '21 tema bet kokiai nuotaikai.'],
+['sparkles', 'Temų redaktorius', 'Kurk savo temas ir iškart matyk, kaip keičiasi šviesa, spalva, dydis ir burbulai.'],
 ['palette', 'Trys spalvų zonos', 'Nustatyk gradiento viršų, vidurį ir apačią.'],
 ['settings', 'Tikslus derinimas', 'Koreguok kiekvieną spalvą, kol atrodys tinkamai.'],
 ['calendar', 'Laiko formatas', '12 arba 24 valandų — kaip nori.'],
@@ -90,7 +101,8 @@ cards: [
 
 faq_eyebrow: 'DUK', faq_title: 'Klausimai ir atsakymai.', faq_sub: 'Tai, ko klausiama dažniausiai.',
 faqs: [
-['Ar programėlė nemokama?', 'Taip. Visos funkcijos nemokamos.'],
+['Ar programėlė nemokama?', 'Taip. Visos funkcijos nemokamos, be reklamų ir be prenumeratos.'],
+['Pramiegu žadintuvus. Ar tai padės?', 'Pasirink gaidį ir įjunk pabudimo užduotį. Žadintuvas skambės, kol išspręsi tris sudėties veiksmus, papurtysi telefoną arba paliesi skaičius iš eilės. Snausti galima visada.'],
 ['Kur ją atsisiųsti?', '„Google Play“ parduotuvėje.'],
 ['Ar veikia be interneto?', 'Taip. Arise veikia visiškai be interneto ir paskyros nereikia.'],
 ['Ar žadintuvai skambės įjungus „Netrukdyti“?', 'Taip. Žadintuvai nustatyti skambėti ir įjungus „Netrukdyti“.'],
