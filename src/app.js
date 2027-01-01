@@ -1,5 +1,5 @@
 // Arise — vanilla site logic (no framework). Copy lives in src/i18n/, one module per language.
-import { translations, LANGS, detectLang, storeLang, PERMISSION_CODES } from './i18n/index.js';
+import { translations, LANGS, detectLang, storeLang, pathLang, PERMISSION_CODES } from './i18n/index.js';
 
 const CONFIG = {
   // The referrer tag makes visits from this site show up as "website" in Play Console
@@ -11,25 +11,25 @@ const CONFIG = {
 };
 
 const GALLERY_SRCS = [
-  'assets/screenshots/HomeEmber.jpg', 'assets/screenshots/HomeBlueHour.jpg',
-  'assets/screenshots/AlarmSelect.png', 'assets/screenshots/LockScreenAlarm.jpg',
-  'assets/screenshots/clock.jpg', 'assets/screenshots/Timer.jpg',
-  'assets/screenshots/Stopwatch2.jpg', 'assets/screenshots/OceanTheme.png',
-  'assets/screenshots/GreenCustomTheme.png', 'assets/screenshots/RingTonesFilePicker.png',
-  'assets/screenshots/WorldClock.jpg', 'assets/screenshots/ThemeEditor.jpg',
-  'assets/screenshots/Settings.jpg', 'assets/screenshots/RingEmber.jpg',
-  'assets/screenshots/AlarmSound.jpg',
+  '/assets/screenshots/HomeEmber.jpg', '/assets/screenshots/HomeBlueHour.jpg',
+  '/assets/screenshots/AlarmSelect.png', '/assets/screenshots/LockScreenAlarm.jpg',
+  '/assets/screenshots/clock.jpg', '/assets/screenshots/Timer.jpg',
+  '/assets/screenshots/Stopwatch2.jpg', '/assets/screenshots/OceanTheme.png',
+  '/assets/screenshots/GreenCustomTheme.png', '/assets/screenshots/RingTonesFilePicker.png',
+  '/assets/screenshots/WorldClock.jpg', '/assets/screenshots/ThemeEditor.jpg',
+  '/assets/screenshots/Settings.jpg', '/assets/screenshots/RingEmber.jpg',
+  '/assets/screenshots/AlarmSound.jpg',
 ];
 const THEME_SHOTS = [
-  'assets/screenshots/HomeEmber.jpg', 'assets/screenshots/HomeJellyfish.jpg',
-  'assets/screenshots/HomeBlueHour.jpg', 'assets/screenshots/HomeNorthernLights.jpg',
-  'assets/screenshots/HomeFjord.jpg', 'assets/screenshots/HomeLavender.jpg',
+  '/assets/screenshots/HomeEmber.jpg', '/assets/screenshots/HomeJellyfish.jpg',
+  '/assets/screenshots/HomeBlueHour.jpg', '/assets/screenshots/HomeNorthernLights.jpg',
+  '/assets/screenshots/HomeFjord.jpg', '/assets/screenshots/HomeLavender.jpg',
 ]; // names: theme_names in every language file, as the app shows them
 // One per entry of who[]; the class picks the panel's colours, taken from the theme in the picture.
 const MORNINGS = [
-  ['gentle', 'assets/screenshots/HomeFirstLight.jpg'],
-  ['heavy', 'assets/screenshots/WakeTask.jpg'],
-  ['yours', 'assets/screenshots/RingJellyfish.jpg'],
+  ['gentle', '/assets/screenshots/HomeFirstLight.jpg'],
+  ['heavy', '/assets/screenshots/WakeTask.jpg'],
+  ['yours', '/assets/screenshots/RingJellyfish.jpg'],
 ];
 
 /* ---------- Icons ---------- */
@@ -77,10 +77,13 @@ function icon(name, size = 22) {
 }
 
 /* ---------- State ---------- */
-// /privacy and /privacy-policy are rewritten to index.html by vercel.json, so the
-// policy has a real, linkable URL (Google Play requires one that resolves directly).
+// Every page and language has its own address and its own HTML file, written by tools/prerender.mjs:
+// "/", "/privacy", "/ro", "/ro/privacy". Google Play links to /privacy, so it must keep working.
 function routeFromPath() {
-  return /^\/privacy(-policy)?\/?$/.test(window.location.pathname) ? 'privacy' : 'home';
+  return /^(\/[a-z]{2})?\/privacy(-policy)?\/?$/.test(window.location.pathname) ? 'privacy' : 'home';
+}
+function pagePath(page, lang) {
+  return ((lang === 'en' ? '' : '/' + lang) + (page === 'privacy' ? '/privacy' : '')) || '/';
 }
 
 const state = {
@@ -88,7 +91,8 @@ const state = {
   theme: (() => { try { return localStorage.getItem('arise-theme') || 'dark'; } catch (e) { return 'dark'; } })(),
   page: routeFromPath(),
   gallery: 0,
-  faqOpen: { 0: true },
+  // All answers are open in the prerendered HTML, so that readers without JavaScript get them.
+  faqOpen: window.ARISE_PRERENDER ? translations.en.faqs.map(() => true) : { 0: true },
   groupsOpen: { 0: true }, // narrow screens only: which feature groups are expanded
   activeNav: null,
 };
@@ -187,7 +191,7 @@ function updateProgress() {
 function renderHeader() {
   $('#lang-btn').innerHTML = `${state.lang.toUpperCase()} ${icon('chevronDown', 16)}`;
   $('#lang-menu').innerHTML = LANGS.map((l) =>
-    `<button data-lang="${l.code}" class="${l.code === state.lang ? 'active' : ''}" lang="${l.code}"><span class="flag" aria-hidden="true">${l.flag}</span>${l.label}</button>`).join('');
+    `<a href="${pagePath(state.page, l.code)}" data-lang="${l.code}" class="${l.code === state.lang ? 'active' : ''}" lang="${l.code}" hreflang="${l.code}"><span class="flag" aria-hidden="true">${l.flag}</span>${l.label}</a>`).join('');
   $$('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.themeSet === state.theme));
   $('[data-theme-set="dark"]').innerHTML = icon('moon', 20);
   $('[data-theme-set="light"]').innerHTML = icon('sun', 20);
@@ -211,13 +215,13 @@ function renderLists() {
 
   $('#themes-row').innerHTML = THEME_SHOTS.map((src, i) => {
     const label = (t.theme_names || [])[i] || '';
-    return `<div class="theme-item"><div class="phone phone--theme"><img src="${src}" alt="" loading="lazy" /></div><span class="theme-label">${label}</span></div>`;
+    return `<div class="theme-item"><div class="phone phone--theme"><img src="${src}" alt="${label}" loading="lazy" /></div><span class="theme-label">${label}</span></div>`;
   }).join('');
 
   $('#mornings-list').innerHTML = (t.who || []).map(([title, text, points], i) =>
     `<article class="morning morning--${MORNINGS[i][0]}">
       <div class="morning-text"><h3 class="serif">${title}</h3><p>${text}</p><ul>${points.map((p) => `<li>${p}</li>`).join('')}</ul></div>
-      <div class="phone morning-phone"><img src="${MORNINGS[i][1]}" alt="" loading="lazy" /></div>
+      <div class="phone morning-phone"><img src="${MORNINGS[i][1]}" alt="${title}" loading="lazy" /></div>
     </article>`).join('');
 
   const compact = narrow.matches;
@@ -234,7 +238,7 @@ function renderLists() {
 
   $('#faq-list').innerHTML = (t.faqs || []).map((f, i) =>
     `<article class="faq-item ${state.faqOpen[i] ? 'open' : ''}" data-faq="${i}">
-      <button class="faq-btn"><span>${f[0]}</span><span class="chev">${icon('chevronDown', 20)}</span></button>
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="${!!state.faqOpen[i]}"><span>${f[0]}</span><span class="chev">${icon('chevronDown', 20)}</span></button></h3>
       <p class="faq-answer" ${state.faqOpen[i] ? '' : 'hidden'}>${f[1]}</p>
     </article>`).join('');
 
@@ -256,6 +260,7 @@ function renderGallery() {
 }
 
 function renderStaticRefs() {
+  $$('a[data-nav="privacy"]').forEach((a) => { a.href = pagePath('privacy', state.lang); });
   $$('.js-play').forEach((a) => { a.href = CONFIG.play; });
   $('#film-video').setAttribute('aria-label', t.film_label || '');
   $('#pp-version').textContent = CONFIG.version;
@@ -273,6 +278,7 @@ function renderAll() {
   t = translations[state.lang] || translations.en;
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.lang = state.lang;
+  renderTitle();
   applyStaticText();
   renderHeader();
   renderNav();
@@ -280,6 +286,10 @@ function renderAll() {
   renderLists();
   renderGallery();
   renderStaticRefs();
+  document.documentElement.classList.remove('wait'); // set in the page head; see src/page.html
+}
+function renderTitle() {
+  document.title = state.page === 'privacy' ? `${t.pp_title} — Arise` : t.meta_title;
 }
 
 /* ---------- Navigation ---------- */
@@ -294,17 +304,24 @@ function showPage(page, push) {
   state.page = page;
   $('#page-home').hidden = page !== 'home';
   $('#page-privacy').hidden = page === 'home';
-  const path = page === 'privacy' ? '/privacy' : '/';
-  if (push && window.location.pathname !== path) {
-    try { history.pushState({ page }, '', path + window.location.search); } catch (e) {}
-  }
+  // "/" and "/privacy" follow the visitor's own language, so only an address with a language keeps one.
+  if (push) pushPath(pagePath(page, pathLang() || 'en'), window.location.search);
+  renderTitle();
   if (push) window.scrollTo({ top: 0, behavior: 'smooth' });
   renderNav();
   onScroll();
 }
+function pushPath(path, search) {
+  if (window.location.pathname === path && window.location.search === search) return;
+  try { history.pushState({}, '', path + search); } catch (e) {}
+}
 function goHome() { showPage('home', true); }
 function goPrivacy() { showPage('privacy', true); }
-window.addEventListener('popstate', () => showPage(routeFromPath(), false));
+window.addEventListener('popstate', () => {
+  state.lang = detectLang();
+  showPage(routeFromPath(), false);
+  renderAll();
+});
 function navTarget(target) {
   closeMenus();
   if (target === 'home') return goHome();
@@ -323,11 +340,15 @@ document.addEventListener('click', (e) => {
     if (!e.target.closest('.lang')) { $('#lang-menu').hidden = true; $('#lang-btn').setAttribute('aria-expanded', 'false'); }
     return;
   }
+  if (el.tagName === 'A') {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // opens in a new tab, as any link
+    e.preventDefault();
+  }
   if (el.dataset.nav) navTarget(el.dataset.nav);
   else if (el.dataset.target) navTarget(el.dataset.target);
   else if (el.dataset.scroll) navTarget('#' + el.dataset.scroll);
   else if (el.dataset.themeSet) { state.theme = el.dataset.themeSet; try { localStorage.setItem('arise-theme', state.theme); } catch (x) {} renderAll(); }
-  else if (el.dataset.lang) { state.lang = el.dataset.lang; storeLang(state.lang); closeMenus(); renderAll(); }
+  else if (el.dataset.lang) { state.lang = el.dataset.lang; storeLang(state.lang); pushPath(pagePath(state.page, state.lang), ''); closeMenus(); renderAll(); }
   else if (el.dataset.dot) { state.gallery = +el.dataset.dot; renderGallery(); }
   else if (el.dataset.group !== undefined) {
     const i = +el.dataset.group;

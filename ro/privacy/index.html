@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="dark"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b09">
+<!-- Template of every page. After a change here, in app.js or in i18n/, run: node tools/prerender.mjs -->
+<title>Politica de confidențialitate — Arise</title>
+<meta name="description" content="Arise păstrează alarmele, temele și setările local, pe dispozitivul tău. Nu le trimite nicăieri.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ariseapplication.vercel.app/ro/privacy">
+<link rel="alternate" hreflang="en" href="https://ariseapplication.vercel.app/privacy">
+<link rel="alternate" hreflang="de" href="https://ariseapplication.vercel.app/de/privacy">
+<link rel="alternate" hreflang="fr" href="https://ariseapplication.vercel.app/fr/privacy">
+<link rel="alternate" hreflang="lv" href="https://ariseapplication.vercel.app/lv/privacy">
+<link rel="alternate" hreflang="lt" href="https://ariseapplication.vercel.app/lt/privacy">
+<link rel="alternate" hreflang="hu" href="https://ariseapplication.vercel.app/hu/privacy">
+<link rel="alternate" hreflang="pl" href="https://ariseapplication.vercel.app/pl/privacy">
+<link rel="alternate" hreflang="ro" href="https://ariseapplication.vercel.app/ro/privacy">
+<link rel="alternate" hreflang="ru" href="https://ariseapplication.vercel.app/ru/privacy">
+<link rel="alternate" hreflang="x-default" href="https://ariseapplication.vercel.app/privacy">
+<meta property="og:title" content="Politica de confidențialitate — Arise">
+<meta property="og:description" content="Arise păstrează alarmele, temele și setările local, pe dispozitivul tău. Nu le trimite nicăieri.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arise">
+<meta property="og:image" content="https://ariseapplication.vercel.app/assets/brand/share.jpg">
+<meta property="og:url" content="https://ariseapplication.vercel.app/ro/privacy">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// The HTML of "/" is English. Hide it for the moment until app.js puts in the visitor's own language.
+(function (d) {
+  try {
+    d.dataset.theme = localStorage.getItem('arise-theme') || 'dark';
+    var q = /[?&]lang=/.test(location.search), own = /^\/[a-z]{2}(\/|$)/.test(location.pathname);
+    var lang = localStorage.getItem('arise-lang') || navigator.language || 'en';
+    if (q || (!own && !/^en/i.test(lang))) {
+      d.classList.add('wait');
+      setTimeout(function () { d.classList.remove('wait'); }, 1500);
+    }
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<link rel="icon" type="image/png" href="/assets/brand/icon_512.png">
+<link rel="apple-touch-icon" href="/assets/brand/icon_512.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/styles.css">
+<!-- Vercel Web Analytics: anonymous visit counts, no cookies -->
+<script defer="" src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+<button class="brand" data-nav="home" aria-label="Arise home">
+<img src="/assets/brand/icon_512.png" alt="Arise">
+<span>Arise</span>
+</button>
+<nav class="desktop-nav" id="desktop-nav" aria-label="Main"><button class="nav-btn" data-target="home">Acasă</button><button class="nav-btn" data-target="#policy">Politică</button><button class="nav-btn is-active" data-target="#permissions" aria-current="true">Permisiuni</button></nav>
+<div class="actions">
+<div class="theme-seg" role="group" aria-label="Theme">
+<button class="seg-btn active" data-theme-set="dark" aria-label="Nightfall theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button>
+<button class="seg-btn" data-theme-set="light" aria-label="Aurora theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="m17.7 17.7 1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.3 17.7-1.4 1.4"></path><path d="m19.1 4.9-1.4 1.4"></path></svg></button>
+</div>
+<div class="lang">
+<button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">RO <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="lang-menu" id="lang-menu" hidden=""><a href="/privacy" data-lang="en" class="" lang="en" hreflang="en"><span class="flag" aria-hidden="true">🇬🇧</span>English</a><a href="/de/privacy" data-lang="de" class="" lang="de" hreflang="de"><span class="flag" aria-hidden="true">🇩🇪</span>Deutsch</a><a href="/fr/privacy" data-lang="fr" class="" lang="fr" hreflang="fr"><span class="flag" aria-hidden="true">🇫🇷</span>Français</a><a href="/lv/privacy" data-lang="lv" class="" lang="lv" hreflang="lv"><span class="flag" aria-hidden="true">🇱🇻</span>Latviešu</a><a href="/lt/privacy" data-lang="lt" class="" lang="lt" hreflang="lt"><span class="flag" aria-hidden="true">🇱🇹</span>Lietuvių</a><a href="/hu/privacy" data-lang="hu" class="" lang="hu" hreflang="hu"><span class="flag" aria-hidden="true">🇭🇺</span>Magyar</a><a href="/pl/privacy" data-lang="pl" class="" lang="pl" hreflang="pl"><span class="flag" aria-hidden="true">🇵🇱</span>Polski</a><a href="/ro/privacy" data-lang="ro" class="active" lang="ro" hreflang="ro"><span class="flag" aria-hidden="true">🇷🇴</span>Română</a><a href="/ru/privacy" data-lang="ru" class="" lang="ru" hreflang="ru"><span class="flag" aria-hidden="true">🇷🇺</span>Русский</a></div>
+</div>
+<button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button>
+</div>
+<div class="mobile-menu" id="mobile-menu" hidden=""><button class="nav-btn" data-target="home">Acasă</button><button class="nav-btn" data-target="#policy">Politică</button><button class="nav-btn is-active" data-target="#permissions" aria-current="true">Permisiuni</button><a href="mailto:ariseapplicationsupport@gmail.com">Contact</a></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="page-home" hidden="">
+<section class="hero" id="top">
+<div class="hero-text">
+<span class="pill"><span class="i" data-icon="sunrise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 2v3"></path><path d="m5.6 6.6 1.4 1.4"></path><path d="m17 8 1.4-1.4"></path><path d="M2 13h2"></path><path d="M20 13h2"></path><path d="M2 18h20"></path><path d="M22 22H2"></path><path d="M6 18a6 6 0 0 1 12 0"></path></svg></span> <span data-i18n="hero_pill">Ceas cu alarmă offline pentru Android</span></span>
+<h1 class="serif"><span data-i18n="hero_title_a">Trezește-te blând.</span><span class="accent" data-i18n="hero_title_b">Rămâi în control.</span></h1>
+<p class="hero-sub" data-i18n="hero_sub">Un ceas cu alarmă pentru Android cu trezire treptată, teme personalizabile, cronometru și temporizator. Fără cont, fără urmărire — totul rămâne pe dispozitivul tău.</p>
+<div class="cta-row">
+<a class="btn btn-primary js-play" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.arise.alarm&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dhomepage"><span class="i" data-icon="download"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span> <span data-i18n="cta_play">Instalează din Google Play</span></a>
+</div>
+<p class="note" data-i18n="hero_note">Gratuit. Fără reclame, fără abonament, fără cont.</p>
+<div class="qp" id="quick-points"><span><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M10 21h4"></path><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path></svg></span>Alarme multiple</span><span><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="13.5" cy="6.5" r="0.6"></circle><circle cx="17.5" cy="10.5" r="0.6"></circle><circle cx="8.5" cy="7.5" r="0.6"></circle><circle cx="6.5" cy="12.5" r="0.6"></circle><path d="M12 2C6.5 2 2 5.8 2 10.5S6 19 11 19h1.5a2.5 2.5 0 0 0 0-5H11a2 2 0 0 1 0-4h1c5 0 10-1.6 10-4.5C22 3.6 17.5 2 12 2z"></path></svg></span>Teme personalizate</span><span><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></span>Volum gradual</span><span><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M3 3l18 18"></path><path d="M10.6 10.6A2 2 0 0 0 13.4 13.4"></path><path d="M9.9 4.2A10.8 10.8 0 0 1 12 4c5 0 9 4 10 8a11.8 11.8 0 0 1-2.5 4.1"></path><path d="M6.2 6.2A11.8 11.8 0 0 0 2 12c1 4 5 8 10 8 1.3 0 2.5-.3 3.6-.8"></path></svg></span>Fără urmărire</span></div>
+</div>
+<div class="hero-device">
+<div class="wrap">
+<div class="glow" aria-hidden="true"></div>
+<div class="phone phone--hero"><img src="/assets/screenshots/HomeFirstLight.jpg" alt="Arise home screen"></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="mornings">
+<div class="heading">
+<h2 class="serif h2" data-i18n="who_title">Cum arată dimineața ta?</h2>
+<p class="lead" data-i18n="who_sub">O singură aplicație gratuită, trei feluri de a te da jos din pat.</p>
+</div>
+<div class="mornings" id="mornings-list"><article class="morning morning--gentle">
+      <div class="morning-text"><h3 class="serif">Dacă alarmele te sperie</h3><p>Sunetul începe aproape în șoaptă și crește puțin câte puțin, iar ecranul se luminează ca la răsărit.</p><ul><li>Melodii calme, compuse pentru Arise</li><li>Tu alegi cât de lent crește sunetul</li><li>Un buton mare de amânare, ușor de nimerit pe jumătate adormit</li></ul></div>
+      <div class="phone morning-phone"><img src="/assets/screenshots/HomeFirstLight.jpg" alt="Dacă alarmele te sperie" loading="lazy"></div>
+    </article><article class="morning morning--heavy">
+      <div class="morning-text"><h3 class="serif">Dacă nu te trezește nimic</h3><p>Alarma se oprește abia după ce faci ceva care chiar te trezește.</p><ul><li>Rezolvi trei adunări, scuturi telefonul sau atingi numerele în ordine</li><li>Un cocoș greu de ignorat</li><li>Urcă până la volumul maxim al alarmei</li></ul></div>
+      <div class="phone morning-phone"><img src="/assets/screenshots/WakeTask.jpg" alt="Dacă nu te trezește nimic" loading="lazy"></div>
+    </article><article class="morning morning--yours">
+      <div class="morning-text"><h3 class="serif">Dacă îți place să arate bine</h3><p>Tema ta e acolo și când pui alarma, și când te trezește.</p><ul><li>21 de teme gata de folosit</li><li>Culorile tale, alese de la zero sau dintr-o fotografie</li><li>Bule de sticlă sau de aer, care urcă prin apă</li></ul></div>
+      <div class="phone morning-phone"><img src="/assets/screenshots/RingJellyfish.jpg" alt="Dacă îți place să arate bine" loading="lazy"></div>
+    </article></div>
+</section>
+
+<section class="section section--tight" id="film">
+<div class="heading">
+<h2 class="serif h2" data-i18n="film_title">Vezi-o în 36 de secunde.</h2>
+<p class="lead" data-i18n="film_sub">Făcut cu ecrane reale din aplicație.</p>
+</div>
+<video class="film" id="film-video" controls="" playsinline="" preload="none" width="1920" height="1080" poster="/assets/video/arise-poster.jpg" aria-label="Clip de prezentare Arise">
+<source src="/assets/video/arise.mp4" type="video/mp4">
+</video>
+<div class="film-cta"><a class="btn btn-primary js-play" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.arise.alarm&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dhomepage"><span class="i" data-icon="download"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span> <span data-i18n="cta_play">Instalează din Google Play</span></a></div>
+</section>
+
+<section class="section" id="overview">
+<div class="heading">
+<p class="eyebrow" data-i18n="why_eyebrow">Prezentare</p>
+<h2 class="serif h2" data-i18n="why_title">Construit pentru dimineața ta.</h2>
+<p class="lead" data-i18n="why_sub">Esențialul, fără zgomot.</p>
+</div>
+<div class="grid3" id="why-grid"><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 2v3"></path><path d="m5.6 6.6 1.4 1.4"></path><path d="m17 8 1.4-1.4"></path><path d="M2 13h2"></path><path d="M20 13h2"></path><path d="M2 18h20"></path><path d="M22 22H2"></path><path d="M6 18a6 6 0 0 1 12 0"></path></svg></div><h3>Trezire treptată</h3><p>Volumul și tema cresc lent, așa că alarma te trezește ușor, fără să te sperie.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div><h3>Sunetele alese de tine</h3><p>Douăsprezece tonuri incluse sau orice fișier audio de pe dispozitiv, câte unul pentru fiecare alarmă.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="13.5" cy="6.5" r="0.6"></circle><circle cx="17.5" cy="10.5" r="0.6"></circle><circle cx="8.5" cy="7.5" r="0.6"></circle><circle cx="6.5" cy="12.5" r="0.6"></circle><path d="M12 2C6.5 2 2 5.8 2 10.5S6 19 11 19h1.5a2.5 2.5 0 0 0 0-5H11a2 2 0 0 1 0-4h1c5 0 10-1.6 10-4.5C22 3.6 17.5 2 12 2z"></path></svg></div><h3>Teme pe gustul tău</h3><p>Gradienți presetați sau o temă creată de tine, pe trei zone de culoare.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20"></path><path d="M12 2a15 15 0 0 0 0 20"></path></svg></div><h3>Limba ta</h3><p>19 limbi, de la engleză la japoneză — schimbă oricând.</p></article></div>
+</section>
+
+<section class="section section--tight" id="themes">
+<div class="heading">
+<p class="eyebrow" data-i18n="themes_eyebrow">Teme</p>
+<h2 class="serif h2" data-i18n="themes_title">O aplicație, orice stare.</h2>
+<p class="lead" data-i18n="themes_sub">Cincisprezece teme noi în Colecția Arise, șase clasice și oricâte vrei create de tine.</p>
+</div>
+<div class="themes-row" id="themes-row"><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeEmber.jpg" alt="Jar" loading="lazy"></div><span class="theme-label">Jar</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeJellyfish.jpg" alt="Meduză" loading="lazy"></div><span class="theme-label">Meduză</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeBlueHour.jpg" alt="Ora albastră" loading="lazy"></div><span class="theme-label">Ora albastră</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeNorthernLights.jpg" alt="Aurora boreală" loading="lazy"></div><span class="theme-label">Aurora boreală</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeFjord.jpg" alt="Fiord" loading="lazy"></div><span class="theme-label">Fiord</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeLavender.jpg" alt="Lavandă" loading="lazy"></div><span class="theme-label">Lavandă</span></div></div>
+</section>
+
+<section class="section" id="gallery">
+<div class="heading">
+<p class="eyebrow" data-i18n="gallery_eyebrow">Galerie</p>
+<h2 class="serif h2" data-i18n="gallery_title">O privire înăuntru.</h2>
+<p class="lead" data-i18n="gallery_sub">Alarmele, temele și instrumentele așa cum apar pe telefon.</p>
+</div>
+<div class="gallery-wrap">
+<button class="gal-btn left" id="gal-prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m15 18-6-6 6-6"></path></svg></button>
+<div class="phone phone--gallery"><img id="gal-img" src="/assets/screenshots/HomeEmber.jpg" alt="Ecran principal"></div>
+<button class="gal-btn right" id="gal-next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m9 18 6-6-6-6"></path></svg></button>
+<div class="gal-caption"><h3 class="serif" id="gal-title">Ecran principal</h3><p id="gal-desc">Alarmele tale dintr-o privire, peste un gradient viu.</p></div>
+<div class="dots" id="gal-dots"><button class="dot active" data-dot="0" aria-label="Ecran principal"></button><button class="dot " data-dot="1" aria-label="Alarme multiple"></button><button class="dot " data-dot="2" aria-label="Setări alarmă"></button><button class="dot " data-dot="3" aria-label="Ecran de blocare"></button><button class="dot " data-dot="4" aria-label="Ceas"></button><button class="dot " data-dot="5" aria-label="Temporizator"></button><button class="dot " data-dot="6" aria-label="Cronometru"></button><button class="dot " data-dot="7" aria-label="Tema Ocean"></button><button class="dot " data-dot="8" aria-label="Temă personalizată"></button><button class="dot " data-dot="9" aria-label="Selector audio"></button><button class="dot " data-dot="10" aria-label="Ceas mondial"></button><button class="dot " data-dot="11" aria-label="Editor de teme"></button><button class="dot " data-dot="12" aria-label="Setări"></button><button class="dot " data-dot="13" aria-label="Ecran de trezire"></button><button class="dot " data-dot="14" aria-label="Sunet de alarmă"></button></div>
+</div>
+</section>
+
+<section class="section" id="features">
+<div class="heading">
+<p class="eyebrow" data-i18n="features_eyebrow">Funcții</p>
+<h2 class="serif h2" data-i18n="features_title">Totul, într-un singur loc.</h2>
+</div>
+<div class="free-row"><span class="free-pill" data-i18n="features_sub">Toate funcțiile sunt gratuite.</span></div>
+<div class="feature-groups" id="feature-groups"><section class="fgroup open"><h3 class="serif group-title">Trezire inteligentă</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M10 21h4"></path><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path></svg></div><div><h4>Alarme multiple</h4><p>Creează și gestionează câte alarme ai nevoie.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div><div><h4>Tonuri incluse</h4><p>Unsprezece melodii, de la o cutiuță muzicală la un ukulele vesel, și un cocoș.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M10 17a2 2 0 1 1-2-2"></path><path d="M10 15v-5l4 1"></path></svg></div><div><h4>Fișier audio propriu</h4><p>Folosește orice fișier audio de pe dispozitiv ca ton.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 3 10 8l-5 2 5 2 2 5 2-5 5-2-5-2-2-5z"></path><path d="M19 15l-1 2-2 1 2 1 1 2 1-2 2-1-2-1-1-2z"></path></svg></div><div><h4>Ton pentru fiecare alarmă</h4><p>Atribuie un sunet diferit fiecărei alarme.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M12 7v4"></path><path d="M10 9h4"></path><path d="M9 15h6"></path><path d="M9 18h6"></path></svg></div><div><h4>Sarcină de trezire</h4><p>Trei adunări, o scuturare zdravănă sau numere în ordine, înainte ca alarma să se oprească.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M10 21h4"></path><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path></svg></div><div><h4>Cocoșul</h4><p>Pentru diminețile în care o melodie calmă nu e de ajuns.</p></div></article></div></section><section class="fgroup open"><h3 class="serif group-title">Dimineți blânde</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></div><div><h4>Volum gradual</h4><p>Sunetul crește treptat, de la încet la maxim.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 2v3"></path><path d="m5.6 6.6 1.4 1.4"></path><path d="m17 8 1.4-1.4"></path><path d="M2 13h2"></path><path d="M20 13h2"></path><path d="M2 18h20"></path><path d="M22 22H2"></path><path d="M6 18a6 6 0 0 1 12 0"></path></svg></div><div><h4>Răsărit gradual</h4><p>Tema se luminează pe măsură ce alarma sună.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M18 11.5V9a2 2 0 0 0-4 0v2"></path><path d="M14 10V7a2 2 0 0 0-4 0v5"></path><path d="M10 10.5V9a2 2 0 0 0-4 0v5"></path><path d="M18 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-6.3-4L5 14"></path></svg></div><div><h4>Amânare</h4><p>O amânare rapidă când mai ai nevoie de câteva minute.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><div><h4>Glisează pentru oprire</h4><p>O glisare intenționată oprește alarma, ca să nu fie oprită din greșeală.</p></div></article></div></section><section class="fgroup open"><h3 class="serif group-title">Ceas și cronometrare</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></div><div><h4>Ceas mondial</h4><p>Vezi ora în marile orașe dintr-o privire.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4"></path><path d="M9 2h6"></path><path d="M17 5l2-2"></path></svg></div><div><h4>Temporizator</h4><p>Un cronometru descrescător simplu.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg></div><div><h4>Cronometru</h4><p>Măsoară timpii cu tururi.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M18 11.5V9a2 2 0 0 0-4 0v2"></path><path d="M14 10V7a2 2 0 0 0-4 0v5"></path><path d="M10 10.5V9a2 2 0 0 0-4 0v5"></path><path d="M18 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-6.3-4L5 14"></path></svg></div><div><h4>Navigare prin glisare</h4><p>Treci între ceas, temporizator și cronometru cu o glisare.</p></div></article></div></section><section class="fgroup open"><h3 class="serif group-title">Fă-l al tău</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="13.5" cy="6.5" r="0.6"></circle><circle cx="17.5" cy="10.5" r="0.6"></circle><circle cx="8.5" cy="7.5" r="0.6"></circle><circle cx="6.5" cy="12.5" r="0.6"></circle><path d="M12 2C6.5 2 2 5.8 2 10.5S6 19 11 19h1.5a2.5 2.5 0 0 0 0-5H11a2 2 0 0 1 0-4h1c5 0 10-1.6 10-4.5C22 3.6 17.5 2 12 2z"></path></svg></div><div><h4>Teme presetate</h4><p>21 de teme din care poți alege, pentru orice stare.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 3 10 8l-5 2 5 2 2 5 2-5 5-2-5-2-2-5z"></path><path d="M19 15l-1 2-2 1 2 1 1 2 1-2 2-1-2-1-1-2z"></path></svg></div><div><h4>Editor de teme</h4><p>Creează-ți temele și vezi pe loc cum se schimbă lumina, culoarea, mărimea și bulele.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="13.5" cy="6.5" r="0.6"></circle><circle cx="17.5" cy="10.5" r="0.6"></circle><circle cx="8.5" cy="7.5" r="0.6"></circle><circle cx="6.5" cy="12.5" r="0.6"></circle><path d="M12 2C6.5 2 2 5.8 2 10.5S6 19 11 19h1.5a2.5 2.5 0 0 0 0-5H11a2 2 0 0 1 0-4h1c5 0 10-1.6 10-4.5C22 3.6 17.5 2 12 2z"></path></svg></div><div><h4>Trei zone de culoare</h4><p>Setează partea de sus, mijloc și jos a gradientului.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H8a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V8a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"></path></svg></div><div><h4>Reglaj fin</h4><p>Ajustează fiecare culoare până arată exact cum vrei.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg></div><div><h4>Format oră</h4><p>12 sau 24 de ore, cum preferi.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20"></path><path d="M12 2a15 15 0 0 0 0 20"></path></svg></div><div><h4>Orașele tale</h4><p>Adaugă orașe la ceasul mondial și vezi-le una lângă alta.</p></div></article></div></section><section class="fgroup open"><h3 class="serif group-title">Fiabil prin construcție</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></div><div><h4>Compatibil cu Nu deranja</h4><p>Alarmele sună chiar și în modul Nu deranja.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg></div><div><h4>Alarmă pe ecranul de blocare</h4><p>Ecranul de sonerie apare peste ecranul de blocare.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 3v6h-6"></path></svg></div><div><h4>Reprogramare după repornire</h4><p>Alarmele revin automat după o repornire.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><div><h4>Ștergere sigură</h4><p>Un pas de confirmare înainte ca o alarmă să fie ștearsă.</p></div></article></div></section></div>
+</section>
+
+<section class="section" id="privacy">
+<div class="heading">
+<p class="eyebrow" data-i18n="privacy_eyebrow">Confidențialitate</p>
+<h2 class="serif h2" data-i18n="privacy_title">Privat din start.</h2>
+<p class="lead" data-i18n="privacy_sub">Nimic nu îți părăsește telefonul.</p>
+</div>
+<div class="grid3" id="privacy-grid"><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></div><h3>Stocare locală</h3><p>Alarmele, temele și setările sunt salvate doar pe dispozitivul tău.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M1 1l22 22"></path><path d="M16.7 16.7A6 6 0 0 0 7.3 16"></path><path d="M12 20h.01"></path><path d="M5 12.5a10 10 0 0 1 6-2.5"></path><path d="M2 8.8a15 15 0 0 1 4.2-2.1"></path><path d="M22 8.8A15 15 0 0 0 10.8 5"></path></svg></div><h3>Funcționează offline</h3><p>Nu este nevoie de conexiune la internet pentru a folosi aplicația.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M3 3l18 18"></path><path d="M10.6 10.6A2 2 0 0 0 13.4 13.4"></path><path d="M9.9 4.2A10.8 10.8 0 0 1 12 4c5 0 9 4 10 8a11.8 11.8 0 0 1-2.5 4.1"></path><path d="M6.2 6.2A11.8 11.8 0 0 0 2 12c1 4 5 8 10 8 1.3 0 2.5-.3 3.6-.8"></path></svg></div><h3>Fără urmărire</h3><p>Fără analytics, fără reclame, fără SDK-uri terțe.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div><h3>Permisiuni minime</h3><p>Doar permisiunile de care un ceas cu alarmă chiar are nevoie.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><h3>Transparent</h3><p>Fiecare permisiune și scopul ei sunt listate complet.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h6"></path></svg></div><h3>Fără cont</h3><p>Fără înregistrare, fără e-mail, fără profil.</p></article></div>
+<div style="display:flex;justify-content:center;margin-top:32px">
+<a class="btn btn-secondary" data-nav="privacy" href="/ro/privacy"><span class="i" data-icon="shield"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span> <span data-i18n="privacy_btn">Citește politica de confidențialitate</span></a>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="heading">
+<p class="eyebrow" data-i18n="faq_eyebrow">Întrebări</p>
+<h2 class="serif h2" data-i18n="faq_title">Întrebări și răspunsuri.</h2>
+<p class="lead" data-i18n="faq_sub">Ce se întreabă cel mai des.</p>
+</div>
+<div class="faq-list" id="faq-list"><article class="faq-item open" data-faq="0">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Aplicația este gratuită?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Da. Toate funcțiile sunt gratuite, fără reclame și fără abonament.</p>
+    </article><article class="faq-item open" data-faq="1">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>De ce Arise și nu alt ceas deșteptător?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">O singură aplicație gratuită te trezește blând sau se asigură că te ridici cu adevărat, iar tu hotărăști cum arată. Nu are reclame, nu cere cont și nu are acces la internet.</p>
+    </article><article class="faq-item open" data-faq="2">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Nu mă trezesc la alarmă. Mă ajută?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Alege cocoșul și pornește o sarcină de trezire. Alarma sună până când rezolvi trei adunări, scuturi telefonul sau atingi numerele în ordine. Amânarea merge oricând.</p>
+    </article><article class="faq-item open" data-faq="3">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Poate crește sunetul încet?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Da. Începe aproape în șoaptă și crește în 30 până la 90 de secunde. Tu alegi durata, pentru fiecare alarmă.</p>
+    </article><article class="faq-item open" data-faq="4">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Pot să-mi fac propriile teme?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Da. Alegi trei culori sau le iei dintr-o fotografie, apoi reglezi lumina, mărimea și bulele: de sticlă sau de aer, care urcă prin apă. Păstrezi oricâte teme vrei. 21 sunt gata de folosit.</p>
+    </article><article class="faq-item open" data-faq="5">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Este doar un ceas deșteptător?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Nu. Are și ceas mondial, timer și cronometru cu ture.</p>
+    </article><article class="faq-item open" data-faq="6">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Pe ce telefoane merge?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Pe telefoane cu Android 8.0 sau mai nou. Nu există versiune pentru iPhone.</p>
+    </article><article class="faq-item open" data-faq="7">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>De unde o pot descărca?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Din Google Play.</p>
+    </article><article class="faq-item open" data-faq="8">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Funcționează offline?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Da. Arise rulează complet offline și nu are nevoie de cont.</p>
+    </article><article class="faq-item open" data-faq="9">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Alarmele sună în modul Nu deranja?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Da. Alarmele sunt setate să sune și în modul Nu deranja.</p>
+    </article><article class="faq-item open" data-faq="10">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Pot folosi propriul sunet?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Da. Poți alege orice fișier audio de pe dispozitiv ca ton de alarmă.</p>
+    </article><article class="faq-item open" data-faq="11">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Alarmele rezistă la o repornire?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Da. Alarmele sunt reprogramate automat după repornirea dispozitivului.</p>
+    </article><article class="faq-item open" data-faq="12">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Ce date sunt colectate?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Niciunele. Nu există urmărire, analytics sau reclame.</p>
+    </article><article class="faq-item open" data-faq="13">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Ce limbi sunt acceptate?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">19 limbi, printre care English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी și 日本語.</p>
+    </article></div>
+</section>
+</main>
+
+<!-- ============ PRIVACY ============ -->
+<main id="page-privacy">
+<section class="section privacy-hero" id="policy">
+<div class="shield" data-icon="shield"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+<h1 class="serif" data-i18n="pp_title">Politica de confidențialitate</h1>
+<p class="intro" data-i18n="pp_intro">Arise este conceput ca datele tale să rămână pe dispozitivul tău. Această politică explică ce înseamnă asta în practică.</p>
+<div class="policy-meta">
+<span><strong data-i18n="pp_version">Versiune</strong>: <span id="pp-version">1.0</span></span>
+<span><strong data-i18n="pp_updated">Ultima actualizare</strong>: <span id="pp-updated">2026</span></span>
+</div>
+</section>
+<section class="section section--tight">
+<div class="policy-card">
+<h2 class="serif" data-i18n="pp_summary_title">Pe scurt</h2>
+<p data-i18n="pp_summary1">Arise păstrează alarmele, temele și setările local, pe dispozitivul tău. Nu le trimite nicăieri.</p>
+<p data-i18n="pp_summary2">Nu există cont, analytics, reclame sau urmărire de la terți. Aplicația funcționează complet offline.</p>
+</div>
+<div class="policy-grid" id="policy-grid"><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></div><h3>Stocare locală</h3><p>Alarmele, temele și setările sunt salvate doar pe dispozitivul tău.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M1 1l22 22"></path><path d="M16.7 16.7A6 6 0 0 0 7.3 16"></path><path d="M12 20h.01"></path><path d="M5 12.5a10 10 0 0 1 6-2.5"></path><path d="M2 8.8a15 15 0 0 1 4.2-2.1"></path><path d="M22 8.8A15 15 0 0 0 10.8 5"></path></svg></div><h3>Funcționează offline</h3><p>Nu este nevoie de conexiune la internet pentru a folosi aplicația.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M3 3l18 18"></path><path d="M10.6 10.6A2 2 0 0 0 13.4 13.4"></path><path d="M9.9 4.2A10.8 10.8 0 0 1 12 4c5 0 9 4 10 8a11.8 11.8 0 0 1-2.5 4.1"></path><path d="M6.2 6.2A11.8 11.8 0 0 0 2 12c1 4 5 8 10 8 1.3 0 2.5-.3 3.6-.8"></path></svg></div><h3>Fără urmărire</h3><p>Fără analytics, fără reclame, fără SDK-uri terțe.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div><h3>Permisiuni minime</h3><p>Doar permisiunile de care un ceas cu alarmă chiar are nevoie.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><h3>Transparent</h3><p>Fiecare permisiune și scopul ei sunt listate complet.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h6"></path></svg></div><h3>Fără cont</h3><p>Fără înregistrare, fără e-mail, fără profil.</p></article></div>
+<div class="policy-card" id="permissions">
+<h2 class="serif" data-i18n="pp_perm_title">Permisiuni</h2>
+<p data-i18n="pp_perm_intro">Fiecare permisiune este folosită doar pentru funcția de alarmă pe care o activează.</p>
+<div class="perm-list" id="perm-list"><div class="perm-row"><code>SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM</code><p>Declanșează alarmele exact la ora programată.</p></div><div class="perm-row"><code>RECEIVE_BOOT_COMPLETED</code><p>Reprogramează alarmele după repornirea dispozitivului.</p></div><div class="perm-row"><code>FOREGROUND_SERVICE</code><p>Menține alarma sunând când ecranul este stins.</p></div><div class="perm-row"><code>WAKE_LOCK</code><p>Trezește procesorul când sună o alarmă.</p></div><div class="perm-row"><code>USE_FULL_SCREEN_INTENT</code><p>Afișează ecranul de sonerie peste ecranul de blocare.</p></div><div class="perm-row"><code>POST_NOTIFICATIONS</code><p>Afișează notificarea de alarmă.</p></div><div class="perm-row"><code>VIBRATE</code><p>Vibrează la alarmă.</p></div><div class="perm-row"><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code><p>Împiedică sistemul să întârzie alarmele.</p></div><div class="perm-row"><code>READ_MEDIA_AUDIO</code><p>Îți permite să alegi un fișier audio ca ton de alarmă.</p></div></div>
+</div>
+<div class="policy-card">
+<h2 class="serif" data-i18n="pp_backup_title">Copii de rezervă</h2>
+<p data-i18n="pp_backup_text">Dacă activezi copia de rezervă a sistemului Android, datele aplicației pot fi incluse în propria ta copie Google, sub contul tău Google. Arise nu operează și nu accesează acea copie.</p>
+</div>
+<div class="policy-card">
+<h2 class="serif" data-i18n="pp_contact_title">Contact</h2>
+<p><span data-i18n="pp_contact_text">Întrebări despre confidențialitate? Scrie la</span> <a id="pp-contact-mail" href="mailto:ariseapplicationsupport@gmail.com">ariseapplicationsupport@gmail.com</a>.</p>
+</div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+<div class="footer-main">
+<div class="footer-col">
+<div class="footer-brand"><img src="/assets/brand/icon_512.png" alt="">Arise</div>
+<p data-i18n="footer_tagline">Un ceas cu alarmă offline pentru Android.</p>
+<a class="footer-icon" id="footer-mail" href="mailto:ariseapplicationsupport@gmail.com" aria-label="Email"><span data-icon="mail"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span></a>
+</div>
+<div class="footer-col">
+<h3 data-i18n="footer_links">Explorează</h3>
+<button class="footer-link" data-scroll="gallery" data-i18n="nav_gallery">Galerie</button>
+<a class="footer-link" data-nav="privacy" data-i18n="nav_privacy" href="/ro/privacy">Confidențialitate</a>
+<button class="footer-link" data-scroll="faq" data-i18n="nav_faq">Întrebări</button>
+</div>
+<div class="footer-col">
+<h3 data-i18n="footer_contact">Contact</h3>
+<a id="footer-email-1" href="mailto:ariseapplicationsupport@gmail.com">ariseapplicationsupport@gmail.com</a>
+<a id="footer-email-2" href="mailto:ariseapplicationsupport@gmail.com" data-i18n="footer_email">Asistență</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p id="footer-copyright">© 2027 Arise. Toate drepturile rezervate.</p>
+<a class="footer-link" data-nav="privacy" data-i18n="pp_title" href="/ro/privacy">Politica de confidențialitate</a>
+</div>
+</footer>
+<button class="back-to-top" id="back-to-top" aria-label="Back to top"><span data-icon="chevronUp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m18 15-6-6-6 6"></path></svg></span></button>
+<script type="module" src="/src/app.js"></script>
+
+
+</body></html>

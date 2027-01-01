@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b09">
+<!-- Template of every page. After a change here, in app.js or in i18n/, run: node tools/prerender.mjs -->
+<title>Adatvédelmi szabályzat — Arise</title>
+<meta name="description" content="Az Arise az ébresztőket, témákat és beállításokat helyben, a készülékeden tárolja. Sehová nem küldi el őket.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ariseapplication.vercel.app/hu/privacy">
+<link rel="alternate" hreflang="en" href="https://ariseapplication.vercel.app/privacy">
+<link rel="alternate" hreflang="de" href="https://ariseapplication.vercel.app/de/privacy">
+<link rel="alternate" hreflang="fr" href="https://ariseapplication.vercel.app/fr/privacy">
+<link rel="alternate" hreflang="lv" href="https://ariseapplication.vercel.app/lv/privacy">
+<link rel="alternate" hreflang="lt" href="https://ariseapplication.vercel.app/lt/privacy">
+<link rel="alternate" hreflang="hu" href="https://ariseapplication.vercel.app/hu/privacy">
+<link rel="alternate" hreflang="pl" href="https://ariseapplication.vercel.app/pl/privacy">
+<link rel="alternate" hreflang="ro" href="https://ariseapplication.vercel.app/ro/privacy">
+<link rel="alternate" hreflang="ru" href="https://ariseapplication.vercel.app/ru/privacy">
+<link rel="alternate" hreflang="x-default" href="https://ariseapplication.vercel.app/privacy">
+<meta property="og:title" content="Adatvédelmi szabályzat — Arise">
+<meta property="og:description" content="Az Arise az ébresztőket, témákat és beállításokat helyben, a készülékeden tárolja. Sehová nem küldi el őket.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arise">
+<meta property="og:image" content="https://ariseapplication.vercel.app/assets/brand/share.jpg">
+<meta property="og:url" content="https://ariseapplication.vercel.app/hu/privacy">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// The HTML of "/" is English. Hide it for the moment until app.js puts in the visitor's own language.
+(function (d) {
+  try {
+    d.dataset.theme = localStorage.getItem('arise-theme') || 'dark';
+    var q = /[?&]lang=/.test(location.search), own = /^\/[a-z]{2}(\/|$)/.test(location.pathname);
+    var lang = localStorage.getItem('arise-lang') || navigator.language || 'en';
+    if (q || (!own && !/^en/i.test(lang))) {
+      d.classList.add('wait');
+      setTimeout(function () { d.classList.remove('wait'); }, 1500);
+    }
+  } catch (e) {}
+})(document.documentElement);
+</script>
+<link rel="icon" type="image/png" href="/assets/brand/icon_512.png">
+<link rel="apple-touch-icon" href="/assets/brand/icon_512.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/styles.css">
+<!-- Vercel Web Analytics: anonymous visit counts, no cookies -->
+<script defer="" src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+<button class="brand" data-nav="home" aria-label="Arise home">
+<img src="/assets/brand/icon_512.png" alt="Arise">
+<span>Arise</span>
+</button>
+<nav class="desktop-nav" id="desktop-nav" aria-label="Main"><button class="nav-btn" data-target="home">Főoldal</button><button class="nav-btn is-active" data-target="#policy" aria-current="true">Szabályzat</button><button class="nav-btn" data-target="#permissions">Engedélyek</button></nav>
+<div class="actions">
+<div class="theme-seg" role="group" aria-label="Theme">
+<button class="seg-btn active" data-theme-set="dark" aria-label="Nightfall theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button>
+<button class="seg-btn" data-theme-set="light" aria-label="Aurora theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="m17.7 17.7 1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.3 17.7-1.4 1.4"></path><path d="m19.1 4.9-1.4 1.4"></path></svg></button>
+</div>
+<div class="lang">
+<button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">HU <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="lang-menu" id="lang-menu" hidden=""><a href="/privacy" data-lang="en" class="" lang="en" hreflang="en"><span class="flag" aria-hidden="true">🇬🇧</span>English</a><a href="/de/privacy" data-lang="de" class="" lang="de" hreflang="de"><span class="flag" aria-hidden="true">🇩🇪</span>Deutsch</a><a href="/fr/privacy" data-lang="fr" class="" lang="fr" hreflang="fr"><span class="flag" aria-hidden="true">🇫🇷</span>Français</a><a href="/lv/privacy" data-lang="lv" class="" lang="lv" hreflang="lv"><span class="flag" aria-hidden="true">🇱🇻</span>Latviešu</a><a href="/lt/privacy" data-lang="lt" class="" lang="lt" hreflang="lt"><span class="flag" aria-hidden="true">🇱🇹</span>Lietuvių</a><a href="/hu/privacy" data-lang="hu" class="active" lang="hu" hreflang="hu"><span class="flag" aria-hidden="true">🇭🇺</span>Magyar</a><a href="/pl/privacy" data-lang="pl" class="" lang="pl" hreflang="pl"><span class="flag" aria-hidden="true">🇵🇱</span>Polski</a><a href="/ro/privacy" data-lang="ro" class="" lang="ro" hreflang="ro"><span class="flag" aria-hidden="true">🇷🇴</span>Română</a><a href="/ru/privacy" data-lang="ru" class="" lang="ru" hreflang="ru"><span class="flag" aria-hidden="true">🇷🇺</span>Русский</a></div>
+</div>
+<button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button>
+</div>
+<div class="mobile-menu" id="mobile-menu" hidden=""><button class="nav-btn" data-target="home">Főoldal</button><button class="nav-btn is-active" data-target="#policy" aria-current="true">Szabályzat</button><button class="nav-btn" data-target="#permissions">Engedélyek</button><a href="mailto:ariseapplicationsupport@gmail.com">Kapcsolat</a></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="page-home" hidden="">
+<section class="hero" id="top">
+<div class="hero-text">
+<span class="pill"><span class="i" data-icon="sunrise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 2v3"></path><path d="m5.6 6.6 1.4 1.4"></path><path d="m17 8 1.4-1.4"></path><path d="M2 13h2"></path><path d="M20 13h2"></path><path d="M2 18h20"></path><path d="M22 22H2"></path><path d="M6 18a6 6 0 0 1 12 0"></path></svg></span> <span data-i18n="hero_pill">Offline ébresztőóra Androidra</span></span>
+<h1 class="serif"><span data-i18n="hero_title_a">Ébredj gyengéden.</span><span class="accent" data-i18n="hero_title_b">Tartsd kézben.</span></h1>
+<p class="hero-sub" data-i18n="hero_sub">Ébresztőóra Androidra fokozatos ébresztéssel, egyéni témákkal, időzítővel és stopperrel. Fiók és követés nélkül — minden a készülékeden marad.</p>
+<div class="cta-row">
+<a class="btn btn-primary js-play" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.arise.alarm&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dhomepage"><span class="i" data-icon="download"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span> <span data-i18n="cta_play">Telepítsd a Google Playről</span></a>
+</div>
+<p class="note" data-i18n="hero_note">Ingyenes. Nincs reklám, nincs előfizetés, nincs fiók.</p>
+<div class="qp" id="quick-points"><span><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M10 21h4"></path><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path></svg></span>Több ébresztő</span><span><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="13.5" cy="6.5" r="0.6"></circle><circle cx="17.5" cy="10.5" r="0.6"></circle><circle cx="8.5" cy="7.5" r="0.6"></circle><circle cx="6.5" cy="12.5" r="0.6"></circle><path d="M12 2C6.5 2 2 5.8 2 10.5S6 19 11 19h1.5a2.5 2.5 0 0 0 0-5H11a2 2 0 0 1 0-4h1c5 0 10-1.6 10-4.5C22 3.6 17.5 2 12 2z"></path></svg></span>Egyéni témák</span><span><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></span>Fokozatos hangerő</span><span><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M3 3l18 18"></path><path d="M10.6 10.6A2 2 0 0 0 13.4 13.4"></path><path d="M9.9 4.2A10.8 10.8 0 0 1 12 4c5 0 9 4 10 8a11.8 11.8 0 0 1-2.5 4.1"></path><path d="M6.2 6.2A11.8 11.8 0 0 0 2 12c1 4 5 8 10 8 1.3 0 2.5-.3 3.6-.8"></path></svg></span>Nincs követés</span></div>
+</div>
+<div class="hero-device">
+<div class="wrap">
+<div class="glow" aria-hidden="true"></div>
+<div class="phone phone--hero"><img src="/assets/screenshots/HomeFirstLight.jpg" alt="Arise home screen"></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="mornings">
+<div class="heading">
+<h2 class="serif h2" data-i18n="who_title">Milyen a te reggeled?</h2>
+<p class="lead" data-i18n="who_sub">Egy ingyenes alkalmazás, három út az ágyból.</p>
+</div>
+<div class="mornings" id="mornings-list"><article class="morning morning--gentle">
+      <div class="morning-text"><h3 class="serif">Ha az ébresztő mindig megijeszt</h3><p>A hang szinte némán indul, és apránként erősödik, közben a képernyő úgy világosodik, mint napfelkeltekor.</p><ul><li>Nyugodt dallamok, kifejezetten az Arise-hoz</li><li>Te döntöd el, milyen lassan erősödjön</li><li>Nagy szundi gomb, félálomban is könnyű eltalálni</li></ul></div>
+      <div class="phone morning-phone"><img src="/assets/screenshots/HomeFirstLight.jpg" alt="Ha az ébresztő mindig megijeszt" loading="lazy"></div>
+    </article><article class="morning morning--heavy">
+      <div class="morning-text"><h3 class="serif">Ha semmi sem ébreszt fel</h3><p>Az ébresztő csak akkor hallgat el, ha tettél valamit, ami tényleg felébreszt.</p><ul><li>Oldj meg három összeadást, rázd meg a telefont, vagy koppints sorban a számokra</li><li>Kakas, amit nehéz nem meghallani</li><li>A teljes ébresztési hangerőig erősödik</li></ul></div>
+      <div class="phone morning-phone"><img src="/assets/screenshots/WakeTask.jpg" alt="Ha semmi sem ébreszt fel" loading="lazy"></div>
+    </article><article class="morning morning--yours">
+      <div class="morning-text"><h3 class="serif">Ha a látvány is számít</h3><p>A témád ott van, amikor beállítod az ébresztőt, és akkor is, amikor felébreszt.</p><ul><li>21 kész téma</li><li>Saját színek, szabadon választva vagy egy fotóból</li><li>Üvegbuborékok vagy a vízben felszálló levegő</li></ul></div>
+      <div class="phone morning-phone"><img src="/assets/screenshots/RingJellyfish.jpg" alt="Ha a látvány is számít" loading="lazy"></div>
+    </article></div>
+</section>
+
+<section class="section section--tight" id="film">
+<div class="heading">
+<h2 class="serif h2" data-i18n="film_title">Nézd meg 36 másodpercben.</h2>
+<p class="lead" data-i18n="film_sub">Az alkalmazás valódi képernyőivel készült.</p>
+</div>
+<video class="film" id="film-video" controls="" playsinline="" preload="none" width="1920" height="1080" poster="/assets/video/arise-poster.jpg" aria-label="Az Arise bemutató klipje">
+<source src="/assets/video/arise.mp4" type="video/mp4">
+</video>
+<div class="film-cta"><a class="btn btn-primary js-play" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.arise.alarm&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dhomepage"><span class="i" data-icon="download"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg></span> <span data-i18n="cta_play">Telepítsd a Google Playről</span></a></div>
+</section>
+
+<section class="section" id="overview">
+<div class="heading">
+<p class="eyebrow" data-i18n="why_eyebrow">Áttekintés</p>
+<h2 class="serif h2" data-i18n="why_title">A reggeledre tervezve.</h2>
+<p class="lead" data-i18n="why_sub">A lényeg, felesleges zaj nélkül.</p>
+</div>
+<div class="grid3" id="why-grid"><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 2v3"></path><path d="m5.6 6.6 1.4 1.4"></path><path d="m17 8 1.4-1.4"></path><path d="M2 13h2"></path><path d="M20 13h2"></path><path d="M2 18h20"></path><path d="M22 22H2"></path><path d="M6 18a6 6 0 0 1 12 0"></path></svg></div><h3>Fokozatos ébresztés</h3><p>A hangerő és a téma lassan erősödik, így az ébresztő gyengéden ébreszt, nem riaszt fel.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div><h3>Az általad választott hangok</h3><p>Tizenkét beépített hang vagy bármely hangfájl a készülékedről, ébresztőnként külön.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="13.5" cy="6.5" r="0.6"></circle><circle cx="17.5" cy="10.5" r="0.6"></circle><circle cx="8.5" cy="7.5" r="0.6"></circle><circle cx="6.5" cy="12.5" r="0.6"></circle><path d="M12 2C6.5 2 2 5.8 2 10.5S6 19 11 19h1.5a2.5 2.5 0 0 0 0-5H11a2 2 0 0 1 0-4h1c5 0 10-1.6 10-4.5C22 3.6 17.5 2 12 2z"></path></svg></div><h3>Hozzád illő témák</h3><p>Előre beállított színátmenetek vagy saját téma, három színzónában.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20"></path><path d="M12 2a15 15 0 0 0 0 20"></path></svg></div><h3>A te nyelved</h3><p>19 nyelv, az angoltól a japánig — bármikor válts.</p></article></div>
+</section>
+
+<section class="section section--tight" id="themes">
+<div class="heading">
+<p class="eyebrow" data-i18n="themes_eyebrow">Témák</p>
+<h2 class="serif h2" data-i18n="themes_title">Egy alkalmazás, minden hangulat.</h2>
+<p class="lead" data-i18n="themes_sub">Tizenöt új téma az Arise Kollekcióban, hat klasszikus, és annyi saját, amennyit csak szeretnél.</p>
+</div>
+<div class="themes-row" id="themes-row"><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeEmber.jpg" alt="Parázs" loading="lazy"></div><span class="theme-label">Parázs</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeJellyfish.jpg" alt="Medúza" loading="lazy"></div><span class="theme-label">Medúza</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeBlueHour.jpg" alt="Kék óra" loading="lazy"></div><span class="theme-label">Kék óra</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeNorthernLights.jpg" alt="Sarki fény" loading="lazy"></div><span class="theme-label">Sarki fény</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeFjord.jpg" alt="Fjord" loading="lazy"></div><span class="theme-label">Fjord</span></div><div class="theme-item"><div class="phone phone--theme"><img src="/assets/screenshots/HomeLavender.jpg" alt="Levendula" loading="lazy"></div><span class="theme-label">Levendula</span></div></div>
+</section>
+
+<section class="section" id="gallery">
+<div class="heading">
+<p class="eyebrow" data-i18n="gallery_eyebrow">Galéria</p>
+<h2 class="serif h2" data-i18n="gallery_title">Pillants be.</h2>
+<p class="lead" data-i18n="gallery_sub">Az ébresztők, témák és eszközök úgy, ahogy a telefonon megjelennek.</p>
+</div>
+<div class="gallery-wrap">
+<button class="gal-btn left" id="gal-prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m15 18-6-6 6-6"></path></svg></button>
+<div class="phone phone--gallery"><img id="gal-img" src="/assets/screenshots/HomeEmber.jpg" alt="Főképernyő"></div>
+<button class="gal-btn right" id="gal-next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m9 18 6-6-6-6"></path></svg></button>
+<div class="gal-caption"><h3 class="serif" id="gal-title">Főképernyő</h3><p id="gal-desc">Az ébresztőid egy pillantásra, élő színátmeneten.</p></div>
+<div class="dots" id="gal-dots"><button class="dot active" data-dot="0" aria-label="Főképernyő"></button><button class="dot " data-dot="1" aria-label="Több ébresztő"></button><button class="dot " data-dot="2" aria-label="Ébresztő beállításai"></button><button class="dot " data-dot="3" aria-label="Zárolási képernyő"></button><button class="dot " data-dot="4" aria-label="Óra"></button><button class="dot " data-dot="5" aria-label="Időzítő"></button><button class="dot " data-dot="6" aria-label="Stopper"></button><button class="dot " data-dot="7" aria-label="Ocean téma"></button><button class="dot " data-dot="8" aria-label="Egyéni téma"></button><button class="dot " data-dot="9" aria-label="Hangválasztó"></button><button class="dot " data-dot="10" aria-label="Világóra"></button><button class="dot " data-dot="11" aria-label="Témaszerkesztő"></button><button class="dot " data-dot="12" aria-label="Beállítások"></button><button class="dot " data-dot="13" aria-label="Ébresztő képernyő"></button><button class="dot " data-dot="14" aria-label="Ébresztőhang"></button></div>
+</div>
+</section>
+
+<section class="section" id="features">
+<div class="heading">
+<p class="eyebrow" data-i18n="features_eyebrow">Funkciók</p>
+<h2 class="serif h2" data-i18n="features_title">Minden egy helyen.</h2>
+</div>
+<div class="free-row"><span class="free-pill" data-i18n="features_sub">Minden funkció ingyenes.</span></div>
+<div class="feature-groups" id="feature-groups"><section class="fgroup open"><h3 class="serif group-title">Okos ébresztés</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M10 21h4"></path><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path></svg></div><div><h4>Több ébresztő</h4><p>Hozz létre és kezelj annyi ébresztőt, amennyire szükséged van.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div><div><h4>Beépített hangok</h4><p>Tizenegy dallam a halk zenélő doboztól a vidám ukuleléig, és egy kakas.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M10 17a2 2 0 1 1-2-2"></path><path d="M10 15v-5l4 1"></path></svg></div><div><h4>Egyéni hangfájl</h4><p>Használj bármilyen hangfájlt a készülékedről.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 3 10 8l-5 2 5 2 2 5 2-5 5-2-5-2-2-5z"></path><path d="M19 15l-1 2-2 1 2 1 1 2 1-2 2-1-2-1-1-2z"></path></svg></div><div><h4>Hang ébresztőnként</h4><p>Rendelj külön hangot minden ébresztőhöz.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M12 7v4"></path><path d="M10 9h4"></path><path d="M9 15h6"></path><path d="M9 18h6"></path></svg></div><div><h4>Ébresztő feladat</h4><p>Három összeadás, egy jó rázás vagy számok sorrendben, mielőtt az ébresztő elhallgat.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M10 21h4"></path><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path></svg></div><div><h4>Kakas</h4><p>Azokra a reggelekre, amikor egy nyugodt dallam kevés.</p></div></article></div></section><section class="fgroup open"><h3 class="serif group-title">Gyengéd reggelek</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg></div><div><h4>Fokozatos hangerő</h4><p>A hang halkan indul, majd teljesre erősödik.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 2v3"></path><path d="m5.6 6.6 1.4 1.4"></path><path d="m17 8 1.4-1.4"></path><path d="M2 13h2"></path><path d="M20 13h2"></path><path d="M2 18h20"></path><path d="M22 22H2"></path><path d="M6 18a6 6 0 0 1 12 0"></path></svg></div><div><h4>Napfelkelte-hatás</h4><p>A téma világosodik, ahogy az ébresztő szól.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M18 11.5V9a2 2 0 0 0-4 0v2"></path><path d="M14 10V7a2 2 0 0 0-4 0v5"></path><path d="M10 10.5V9a2 2 0 0 0-4 0v5"></path><path d="M18 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-6.3-4L5 14"></path></svg></div><div><h4>Szundi</h4><p>Gyors szundi, ha még kell pár perc.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><div><h4>Húzd felfelé a leállításhoz</h4><p>A tudatos húzás állítja le az ébresztőt, hogy ne kapcsold ki véletlenül.</p></div></article></div></section><section class="fgroup open"><h3 class="serif group-title">Óra és időmérés</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></div><div><h4>Világóra</h4><p>Nézd meg az időt több városban egy pillantással.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4"></path><path d="M9 2h6"></path><path d="M17 5l2-2"></path></svg></div><div><h4>Időzítő</h4><p>Egyszerű visszaszámláló.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg></div><div><h4>Stopper</h4><p>Mérj időt körökkel.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M18 11.5V9a2 2 0 0 0-4 0v2"></path><path d="M14 10V7a2 2 0 0 0-4 0v5"></path><path d="M10 10.5V9a2 2 0 0 0-4 0v5"></path><path d="M18 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-6.3-4L5 14"></path></svg></div><div><h4>Navigáció húzással</h4><p>Válts óra, időzítő és stopper között húzással.</p></div></article></div></section><section class="fgroup open"><h3 class="serif group-title">Tedd a magadévá</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="13.5" cy="6.5" r="0.6"></circle><circle cx="17.5" cy="10.5" r="0.6"></circle><circle cx="8.5" cy="7.5" r="0.6"></circle><circle cx="6.5" cy="12.5" r="0.6"></circle><path d="M12 2C6.5 2 2 5.8 2 10.5S6 19 11 19h1.5a2.5 2.5 0 0 0 0-5H11a2 2 0 0 1 0-4h1c5 0 10-1.6 10-4.5C22 3.6 17.5 2 12 2z"></path></svg></div><div><h4>Kész témák</h4><p>21 téma közül választhatsz, minden hangulathoz.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 3 10 8l-5 2 5 2 2 5 2-5 5-2-5-2-2-5z"></path><path d="M19 15l-1 2-2 1 2 1 1 2 1-2 2-1-2-1-1-2z"></path></svg></div><div><h4>Témaszerkesztő</h4><p>Készíts saját témákat, és lásd azonnal, hogyan változik a fény, a szín, a méret és a buborékok.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="13.5" cy="6.5" r="0.6"></circle><circle cx="17.5" cy="10.5" r="0.6"></circle><circle cx="8.5" cy="7.5" r="0.6"></circle><circle cx="6.5" cy="12.5" r="0.6"></circle><path d="M12 2C6.5 2 2 5.8 2 10.5S6 19 11 19h1.5a2.5 2.5 0 0 0 0-5H11a2 2 0 0 1 0-4h1c5 0 10-1.6 10-4.5C22 3.6 17.5 2 12 2z"></path></svg></div><div><h4>Három színzóna</h4><p>Állítsd be a színátmenet tetejét, közepét és alját.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H8a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V8a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z"></path></svg></div><div><h4>Finomhangolás</h4><p>Igazíts minden színt, amíg tökéletes nem lesz.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg></div><div><h4>Időformátum</h4><p>12 vagy 24 órás, ahogy tetszik.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20"></path><path d="M12 2a15 15 0 0 0 0 20"></path></svg></div><div><h4>Városaid</h4><p>Adj városokat a világórához, és lásd őket egymás mellett.</p></div></article></div></section><section class="fgroup open"><h3 class="serif group-title">Megbízható felépítés</h3><div class="feature-cards"><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></div><div><h4>Ne zavarj kompatibilis</h4><p>Az ébresztők Ne zavarj módban is szólnak.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg></div><div><h4>Ébresztő a zárolási képernyőn</h4><p>A csengő képernyő a zárolási képernyő felett jelenik meg.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 3v6h-6"></path></svg></div><div><h4>Újraütemezés újraindítás után</h4><p>Az ébresztők automatikusan visszatérnek újraindítás után.</p></div></article><article class="feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><div><h4>Biztonságos törlés</h4><p>Megerősítő lépés az ébresztő törlése előtt.</p></div></article></div></section></div>
+</section>
+
+<section class="section" id="privacy">
+<div class="heading">
+<p class="eyebrow" data-i18n="privacy_eyebrow">Adatvédelem</p>
+<h2 class="serif h2" data-i18n="privacy_title">Alapból privát.</h2>
+<p class="lead" data-i18n="privacy_sub">Semmi sem hagyja el a telefonodat.</p>
+</div>
+<div class="grid3" id="privacy-grid"><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></div><h3>Helyi tárolás</h3><p>Az ébresztők, témák és beállítások csak a készülékeden tárolódnak.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M1 1l22 22"></path><path d="M16.7 16.7A6 6 0 0 0 7.3 16"></path><path d="M12 20h.01"></path><path d="M5 12.5a10 10 0 0 1 6-2.5"></path><path d="M2 8.8a15 15 0 0 1 4.2-2.1"></path><path d="M22 8.8A15 15 0 0 0 10.8 5"></path></svg></div><h3>Offline működik</h3><p>Az alkalmazás használatához nincs szükség internetre.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M3 3l18 18"></path><path d="M10.6 10.6A2 2 0 0 0 13.4 13.4"></path><path d="M9.9 4.2A10.8 10.8 0 0 1 12 4c5 0 9 4 10 8a11.8 11.8 0 0 1-2.5 4.1"></path><path d="M6.2 6.2A11.8 11.8 0 0 0 2 12c1 4 5 8 10 8 1.3 0 2.5-.3 3.6-.8"></path></svg></div><h3>Nincs követés</h3><p>Nincs analitika, hirdetés vagy külső SDK.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div><h3>Minimális engedélyek</h3><p>Csak azok az engedélyek, amelyekre egy ébresztőórának valóban szüksége van.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><h3>Átlátható</h3><p>Minden engedély és annak célja teljesen fel van sorolva.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h6"></path></svg></div><h3>Nincs fiók</h3><p>Nincs regisztráció, e-mail vagy profil.</p></article></div>
+<div style="display:flex;justify-content:center;margin-top:32px">
+<a class="btn btn-secondary" data-nav="privacy" href="/hu/privacy"><span class="i" data-icon="shield"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span> <span data-i18n="privacy_btn">Olvasd el az adatvédelmi szabályzatot</span></a>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="heading">
+<p class="eyebrow" data-i18n="faq_eyebrow">GYIK</p>
+<h2 class="serif h2" data-i18n="faq_title">Kérdések és válaszok.</h2>
+<p class="lead" data-i18n="faq_sub">Amit a legtöbben kérdeznek.</p>
+</div>
+<div class="faq-list" id="faq-list"><article class="faq-item open" data-faq="0">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Ingyenes az alkalmazás?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Igen. Minden funkció ingyenes, reklám és előfizetés nélkül.</p>
+    </article><article class="faq-item open" data-faq="1">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Miért az Arise, és nem egy másik ébresztő?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Egyetlen ingyenes alkalmazás ébreszt gyengéden, vagy gondoskodik róla, hogy tényleg felkelj, és te döntöd el, hogyan nézzen ki. Nincs benne reklám, nem kell hozzá fiók, és nem fér hozzá az internethez.</p>
+    </article><article class="faq-item open" data-faq="2">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Átalszom az ébresztőt. Segít ez?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Válaszd a kakast, és kapcsolj be egy ébresztő feladatot. Az ébresztő addig szól, amíg meg nem oldasz három összeadást, meg nem rázod a telefont, vagy sorban rá nem koppintasz a számokra. A szundi mindig működik.</p>
+    </article><article class="faq-item open" data-faq="3">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Erősödhet lassan a hang?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Igen. Szinte némán indul, és 30–90 másodperc alatt erősödik fel. Az időt minden ébresztőnél te választod meg.</p>
+    </article><article class="faq-item open" data-faq="4">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Készíthetek saját témákat?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Igen. Válassz három színt, vagy vedd őket egy fotóból, majd állítsd be a fényt, a méretet és a buborékokat: üvegből, vagy vízben felszálló levegőből. Annyi témát tarthatsz meg, amennyit szeretnél. 21 már készen van.</p>
+    </article><article class="faq-item open" data-faq="5">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Ez csak egy ébresztőóra?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Nem. Van benne világóra, időzítő és körmérős stopper is.</p>
+    </article><article class="faq-item open" data-faq="6">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Milyen telefonokon működik?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Android 8.0 vagy újabb rendszerű telefonokon. iPhone-ra nincs változat.</p>
+    </article><article class="faq-item open" data-faq="7">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Honnan tölthetem le?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">A Google Playről.</p>
+    </article><article class="faq-item open" data-faq="8">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Működik offline?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Igen. Az Arise teljesen offline fut, és nem igényel fiókot.</p>
+    </article><article class="faq-item open" data-faq="9">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Szólnak az ébresztők Ne zavarj módban?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Igen. Az ébresztők úgy vannak beállítva, hogy Ne zavarj módban is szóljanak.</p>
+    </article><article class="faq-item open" data-faq="10">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Használhatom a saját hangomat?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Igen. Bármely hangfájlt kiválaszthatsz ébresztőhangnak.</p>
+    </article><article class="faq-item open" data-faq="11">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Túlélik az ébresztők az újraindítást?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Igen. Az ébresztők újraindítás után automatikusan visszaállnak.</p>
+    </article><article class="faq-item open" data-faq="12">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Milyen adatokat gyűjt?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">Semmilyet. Nincs követés, analitika vagy hirdetés.</p>
+    </article><article class="faq-item open" data-faq="13">
+      <h3 class="faq-q"><button class="faq-btn" aria-expanded="true"><span>Milyen nyelveket támogat?</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m6 9 6 6 6-6"></path></svg></span></button></h3>
+      <p class="faq-answer">19 nyelv, köztük English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी és 日本語.</p>
+    </article></div>
+</section>
+</main>
+
+<!-- ============ PRIVACY ============ -->
+<main id="page-privacy">
+<section class="section privacy-hero" id="policy">
+<div class="shield" data-icon="shield"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+<h1 class="serif" data-i18n="pp_title">Adatvédelmi szabályzat</h1>
+<p class="intro" data-i18n="pp_intro">Az Arise úgy készült, hogy az adataid a készülékeden maradjanak. Ez a szabályzat elmagyarázza, mit jelent ez a gyakorlatban.</p>
+<div class="policy-meta">
+<span><strong data-i18n="pp_version">Verzió</strong>: <span id="pp-version">1.0</span></span>
+<span><strong data-i18n="pp_updated">Utolsó frissítés</strong>: <span id="pp-updated">2026</span></span>
+</div>
+</section>
+<section class="section section--tight">
+<div class="policy-card">
+<h2 class="serif" data-i18n="pp_summary_title">Röviden</h2>
+<p data-i18n="pp_summary1">Az Arise az ébresztőket, témákat és beállításokat helyben, a készülékeden tárolja. Sehová nem küldi el őket.</p>
+<p data-i18n="pp_summary2">Nincs fiók, analitika, hirdetés vagy külső követés. Az alkalmazás teljesen offline működik.</p>
+</div>
+<div class="policy-grid" id="policy-grid"><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></div><h3>Helyi tárolás</h3><p>Az ébresztők, témák és beállítások csak a készülékeden tárolódnak.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M1 1l22 22"></path><path d="M16.7 16.7A6 6 0 0 0 7.3 16"></path><path d="M12 20h.01"></path><path d="M5 12.5a10 10 0 0 1 6-2.5"></path><path d="M2 8.8a15 15 0 0 1 4.2-2.1"></path><path d="M22 8.8A15 15 0 0 0 10.8 5"></path></svg></div><h3>Offline működik</h3><p>Az alkalmazás használatához nincs szükség internetre.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M3 3l18 18"></path><path d="M10.6 10.6A2 2 0 0 0 13.4 13.4"></path><path d="M9.9 4.2A10.8 10.8 0 0 1 12 4c5 0 9 4 10 8a11.8 11.8 0 0 1-2.5 4.1"></path><path d="M6.2 6.2A11.8 11.8 0 0 0 2 12c1 4 5 8 10 8 1.3 0 2.5-.3 3.6-.8"></path></svg></div><h3>Nincs követés</h3><p>Nincs analitika, hirdetés vagy külső SDK.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div><h3>Minimális engedélyek</h3><p>Csak azok az engedélyek, amelyekre egy ébresztőórának valóban szüksége van.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><h3>Átlátható</h3><p>Minden engedély és annak célja teljesen fel van sorolva.</p></article><article class="card"><div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h6"></path></svg></div><h3>Nincs fiók</h3><p>Nincs regisztráció, e-mail vagy profil.</p></article></div>
+<div class="policy-card" id="permissions">
+<h2 class="serif" data-i18n="pp_perm_title">Engedélyek</h2>
+<p data-i18n="pp_perm_intro">Minden engedély csak azt az ébresztőfunkciót szolgálja, amelyet lehetővé tesz.</p>
+<div class="perm-list" id="perm-list"><div class="perm-row"><code>SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM</code><p>Az ébresztők pontosan az ütemezett időben szólalnak meg.</p></div><div class="perm-row"><code>RECEIVE_BOOT_COMPLETED</code><p>Újraütemezi az ébresztőket a készülék újraindítása után.</p></div><div class="perm-row"><code>FOREGROUND_SERVICE</code><p>Fenntartja az ébresztő szólását, amíg a képernyő ki van kapcsolva.</p></div><div class="perm-row"><code>WAKE_LOCK</code><p>Felébreszti a processzort, amikor egy ébresztő megszólal.</p></div><div class="perm-row"><code>USE_FULL_SCREEN_INTENT</code><p>Megjeleníti a csengő képernyőt a zárolási képernyő felett.</p></div><div class="perm-row"><code>POST_NOTIFICATIONS</code><p>Megjeleníti az ébresztő értesítését.</p></div><div class="perm-row"><code>VIBRATE</code><p>Rezeg ébresztéskor.</p></div><div class="perm-row"><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code><p>Megakadályozza, hogy a rendszer késleltesse az ébresztőket.</p></div><div class="perm-row"><code>READ_MEDIA_AUDIO</code><p>Lehetővé teszi, hogy hangfájlt válassz ébresztőhangnak.</p></div></div>
+</div>
+<div class="policy-card">
+<h2 class="serif" data-i18n="pp_backup_title">Biztonsági mentés</h2>
+<p data-i18n="pp_backup_text">Ha bekapcsolod az Android rendszer biztonsági mentését, az alkalmazás adatai bekerülhetnek a saját Google-mentésedbe, a Google-fiókod alatt. Az Arise nem működteti és nem éri el ezt a mentést.</p>
+</div>
+<div class="policy-card">
+<h2 class="serif" data-i18n="pp_contact_title">Kapcsolat</h2>
+<p><span data-i18n="pp_contact_text">Kérdésed van az adatvédelemről? Írj ide:</span> <a id="pp-contact-mail" href="mailto:ariseapplicationsupport@gmail.com">ariseapplicationsupport@gmail.com</a>.</p>
+</div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+<div class="footer-main">
+<div class="footer-col">
+<div class="footer-brand"><img src="/assets/brand/icon_512.png" alt="">Arise</div>
+<p data-i18n="footer_tagline">Offline ébresztőóra Androidra.</p>
+<a class="footer-icon" id="footer-mail" href="mailto:ariseapplicationsupport@gmail.com" aria-label="Email"><span data-icon="mail"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span></a>
+</div>
+<div class="footer-col">
+<h3 data-i18n="footer_links">Felfedezés</h3>
+<button class="footer-link" data-scroll="gallery" data-i18n="nav_gallery">Galéria</button>
+<a class="footer-link" data-nav="privacy" data-i18n="nav_privacy" href="/hu/privacy">Adatvédelem</a>
+<button class="footer-link" data-scroll="faq" data-i18n="nav_faq">GYIK</button>
+</div>
+<div class="footer-col">
+<h3 data-i18n="footer_contact">Kapcsolat</h3>
+<a id="footer-email-1" href="mailto:ariseapplicationsupport@gmail.com">ariseapplicationsupport@gmail.com</a>
+<a id="footer-email-2" href="mailto:ariseapplicationsupport@gmail.com" data-i18n="footer_email">Támogatás</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p id="footer-copyright">© 2027 Arise. Minden jog fenntartva.</p>
+<a class="footer-link" data-nav="privacy" data-i18n="pp_title" href="/hu/privacy">Adatvédelmi szabályzat</a>
+</div>
+</footer>
+<button class="back-to-top" id="back-to-top" aria-label="Back to top"><span data-icon="chevronUp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0"><path d="m18 15-6-6-6 6"></path></svg></span></button>
+<script type="module" src="/src/app.js"></script>
+
+
+</body></html>

@@ -1,6 +1,8 @@
 // Arise — German (Deutsch) copy.
 // Structure must stay identical across every language file (see src/i18n/index.js).
 export default {
+    meta_title: 'Arise: kostenloser Wecker für Android, ohne Werbung',
+    meta_desc: 'Kostenloser Wecker für Android: weckt sanft und wird langsam lauter, mit Weckaufgaben für Tiefschläfer und 21 Designs oder deinem eigenen. Ohne Werbung, ohne Konto, offline.',
     nav_features: 'Funktionen', nav_gallery: 'Galerie', nav_privacy: 'Datenschutz', nav_faq: 'FAQ',
     nav_home: 'Start', nav_policy: 'Erklärung', nav_permissions: 'Berechtigungen', nav_contact: 'Kontakt',
     theme_label: 'Design', theme_dark: 'Nightfall', theme_light: 'Aurora',
@@ -102,7 +104,12 @@ export default {
     faq_eyebrow: 'FAQ', faq_title: 'Fragen & Antworten.', faq_sub: 'Was am häufigsten gefragt wird.',
     faqs: [
           ['Ist die App kostenlos?', 'Ja. Jede Funktion ist kostenlos, ohne Werbung und ohne Abo.'],
+          ['Warum Arise und nicht ein anderer Wecker?', 'Eine kostenlose App weckt dich sanft oder sorgt dafür, dass du wirklich aufstehst, und du gestaltest, wie sie aussieht. Sie zeigt keine Werbung, braucht kein Konto und hat keinen Zugriff auf das Internet.'],
           ['Ich verschlafe jeden Wecker. Hilft mir das?', 'Wähle den Hahn und schalte eine Weckaufgabe ein. Der Alarm klingelt dann, bis du drei Aufgaben löst, das Handy schüttelst oder die Zahlen der Reihe nach antippst. Schlummern geht immer.'],
+          ['Kann der Wecker langsam lauter werden?', 'Ja. Er beginnt fast lautlos und wird über 30 bis 90 Sekunden lauter. Wie lange, bestimmst du für jeden Wecker selbst.'],
+          ['Kann ich eigene Designs erstellen?', 'Ja. Wähle drei Farben oder nimm sie aus einem Foto und stelle dann Licht, Größe und Blasen ein: aus Glas oder aus Luft, die durchs Wasser steigt. Du kannst beliebig viele Designs behalten. 21 sind schon fertig.'],
+          ['Ist es nur ein Wecker?', 'Nein. Dazu gibt es eine Weltuhr, einen Timer und eine Stoppuhr mit Runden.'],
+          ['Auf welchen Handys läuft die App?', 'Auf Handys mit Android 8.0 oder neuer. Eine Version für das iPhone gibt es nicht.'],
           ['Wo kann ich sie herunterladen?', 'Bei Google Play.'],
           ['Funktioniert sie offline?', 'Ja. Arise läuft komplett offline und braucht kein Konto.'],
           ['Klingeln Alarme bei „Bitte nicht stören“?', 'Ja. Alarme klingeln auch bei „Bitte nicht stören“.'],

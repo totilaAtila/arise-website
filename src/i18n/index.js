@@ -61,12 +61,19 @@ export function storeLang(code) {
   } catch (e) {}
 }
 
+/** Language of a page address: "/ro" and "/ro/privacy" -> "ro"; null for "/" and "/privacy". */
+export function pathLang(path = window.location.pathname) {
+  const first = path.split('/')[1];
+  return first !== 'en' && SUPPORTED.has(first) ? first : null;
+}
+
 /**
  * Resolve the language to start in, most explicit signal first:
  *   1. ?lang=de in the URL   — lets a shared link open in a specific language
- *   2. a previously chosen language from localStorage
- *   3. the device languages, in the order the user ranked them in their OS
- *   4. English
+ *   2. the page address      — /ro is the Romanian page
+ *   3. a previously chosen language from localStorage
+ *   4. the device languages, in the order the user ranked them in their OS
+ *   5. English
  */
 export function detectLang() {
   try {
@@ -76,6 +83,10 @@ export function detectLang() {
       return fromUrl;
     }
   } catch (e) {}
+
+  const fromPath = pathLang();
+  if (fromPath) return fromPath;
+  if (window.ARISE_PRERENDER) return 'en'; // tools/prerender.mjs writes "/" in English
 
   // Normalised like every other source, so a hand-edited or legacy value such as
   // "de-AT" or "mo" still resolves instead of being silently discarded.

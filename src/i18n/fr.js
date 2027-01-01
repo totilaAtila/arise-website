@@ -1,6 +1,8 @@
 // Arise — French (Français) copy.
 // Structure must stay identical across every language file (see src/i18n/index.js).
 export default {
+    meta_title: 'Arise : réveil gratuit pour Android, sans publicité',
+    meta_desc: 'Réveil gratuit pour Android : un son qui monte en douceur, des défis pour les gros dormeurs et 21 thèmes, ou le vôtre. Sans publicité, sans compte, hors ligne.',
   nav_features: 'Fonctionnalités', nav_gallery: 'Galerie', nav_privacy: 'Confidentialité', nav_faq: 'FAQ',
   nav_home: 'Accueil', nav_policy: 'Politique', nav_permissions: 'Autorisations', nav_contact: 'Contact',
   theme_label: 'Thème', theme_dark: 'Nightfall', theme_light: 'Aurora',
@@ -102,7 +104,12 @@ export default {
   faq_eyebrow: 'FAQ', faq_title: 'Questions et réponses.', faq_sub: 'Ce que l\'on demande le plus souvent.',
   faqs: [
     ['L\'application est-elle gratuite ?', 'Oui. Toutes les fonctionnalités sont gratuites, sans publicité ni abonnement.'],
+          ['Pourquoi choisir Arise plutôt qu\'un autre réveil ?', 'Une seule application gratuite vous réveille en douceur ou s\'assure que vous vous levez vraiment, et vous décidez de son apparence. Elle n\'affiche aucune publicité, ne demande pas de compte et n\'a pas accès à Internet.'],
     ['Je n\'entends pas mes réveils. Est-ce que ça m\'aidera ?', 'Choisissez le coq et activez un défi au réveil. L\'alarme sonne alors jusqu\'à ce que vous ayez résolu trois additions, secoué le téléphone ou touché les nombres dans l\'ordre. La répétition reste toujours possible.'],
+          ['Le son peut-il monter lentement ?', 'Oui. Il commence presque en silence et monte en 30 à 90 secondes. Vous choisissez la durée pour chaque alarme.'],
+          ['Puis-je créer mes propres thèmes ?', 'Oui. Choisissez trois couleurs, ou prenez celles d\'une photo, puis réglez la lumière, la taille et les bulles : de verre, ou d\'air qui montent dans l\'eau. Gardez autant de thèmes que vous voulez. 21 sont prêts à l\'emploi.'],
+          ['Est-ce seulement un réveil ?', 'Non. Il y a aussi une horloge mondiale, un minuteur et un chronomètre avec tours.'],
+          ['Sur quels téléphones fonctionne-t-elle ?', 'Sur les téléphones avec Android 8.0 ou plus récent. Il n\'y a pas de version pour iPhone.'],
     ['Où puis-je la télécharger ?', 'Sur Google Play.'],
     ['Fonctionne-t-elle hors ligne ?', 'Oui. Arise fonctionne entièrement hors ligne, sans compte.'],
     ['Les alarmes sonnent-elles en mode Ne pas déranger ?', 'Oui. Les alarmes sonnent même en mode Ne pas déranger.'],
