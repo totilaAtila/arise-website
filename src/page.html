@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#100b09" />
-<!-- Template of every page. After a change here, in app.js or in i18n/, run: node tools/prerender.mjs -->
+<!-- Template of every page; each HTML file keeps only one of the two main parts. After a change here, in app.js or in i18n/, run: node tools/prerender.mjs -->
 <!--HEAD-->
 <script>
 // The HTML of "/" is English. Hide it for the moment until app.js puts in the visitor's own language.
@@ -158,7 +158,7 @@
 </main>
 
 <!-- ============ PRIVACY ============ -->
-<main id="page-privacy" hidden>
+<main id="page-privacy">
 <section class="section privacy-hero" id="policy">
 <div class="shield" data-icon="shield"></div>
 <h1 class="serif" data-i18n="pp_title"></h1>
@@ -195,7 +195,8 @@
 <footer class="footer">
 <div class="footer-main">
 <div class="footer-col">
-<div class="footer-brand"><img src="/assets/brand/icon_512.png" alt="" />Arise</div>
+<div class="footer-brand"><img src="/assets/brand/icon_512.png" alt="" /><span>Arise – Alarm Clock &amp; Timer</span></div>
+<p><span data-i18n="footer_by"></span> Atila Boythe Aszalos</p>
 <p data-i18n="footer_tagline"></p>
 <a class="footer-icon" id="footer-mail" href="#" aria-label="Email"><span data-icon="mail"></span></a>
 </div>

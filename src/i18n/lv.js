@@ -119,6 +119,7 @@ faqs: [
 ['Kādas valodas tiek atbalstītas?', '19 valodas, tostarp English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी un 日本語.'],
 ],
 
+footer_by: 'Izstrāde:',
 footer_tagline: 'Bezsaistes modinātājs Android ierīcēm.',
 footer_links: 'Izpēti', footer_contact: 'Kontakti', footer_email: 'Atbalsts',
 footer_rights: 'Visas tiesības aizsargātas.',

@@ -372,3 +372,6 @@ h1, h2, h3, h4, p { margin-top: 0; }
   .free-row { margin-bottom: 26px; }
   .footer { padding-top: 40px; margin-top: 34px; }
 }
+
+/* A link such as /#faq must not stop under the sticky header. */
+main section[id] { scroll-margin-top: 64px; }

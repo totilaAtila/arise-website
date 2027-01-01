@@ -119,6 +119,7 @@ export default {
           ['Welche Sprachen werden unterstützt?', '19 Sprachen, darunter English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी und 日本語.'],
         ],
 
+    footer_by: 'von',
     footer_tagline: 'Ein Offline-Wecker für Android.',
     footer_links: 'Entdecken', footer_contact: 'Kontakt', footer_email: 'Support',
     footer_rights: 'Alle Rechte vorbehalten.',

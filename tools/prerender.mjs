@@ -39,6 +39,7 @@ function jsonLd(t, lang) {
         operatingSystem: 'Android 8.0 or newer',
         applicationCategory: 'UtilitiesApplication',
         isAccessibleForFree: true,
+        author: { '@type': 'Person', name: 'Atila Boythe Aszalos' },
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
         image: `${SITE}/assets/brand/icon_512.png`,
         screenshot: ['HomeFirstLight', 'WakeTask', 'RingJellyfish', 'HomeEmber'].map(shot),
@@ -65,6 +66,8 @@ function head(lang, page) {
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}" />`,
     '<meta name="robots" content="index, follow" />',
+    // Proof of ownership for Google Search Console. Keep it: without it Google drops the site.
+    '<meta name="google-site-verification" content="MuZbqEcq6aQMh_IjaP52_8JoXDxrmGqPT8HX3RnGdC0" />',
     `<link rel="canonical" href="${url}" />`,
     ...LANGS.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}${path(l.code, page)}" />`),
     `<link rel="alternate" hreflang="x-default" href="${SITE}${path('en', page)}" />`,
@@ -88,7 +91,10 @@ const server = createServer(async (req, res) => {
   try {
     if (page) {
       res.setHeader('content-type', 'text/html; charset=utf-8');
-      res.end(template.replace('<!--HEAD-->', () => FLAG + head(page.lang, page.page)));
+      const other = page.page === 'home' ? 'privacy' : 'home';
+      res.end(template
+        .replace(new RegExp(`<main id="page-${other}">[\\s\\S]*?</main>\\n`), '')
+        .replace('<!--HEAD-->', () => FLAG + head(page.lang, page.page)));
     } else {
       const body = await readFile(join(ROOT, normalize(url)));
       res.setHeader('content-type', TYPES[extname(url)] || 'application/octet-stream');
@@ -107,7 +113,7 @@ try {
       '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', '--virtual-time-budget=3000', '--dump-dom', origin + p.path,
     ], { maxBuffer: 1 << 26, timeout: 60000 });
     const html = stdout.replace(FLAG, '').replaceAll(origin, '').replace(/ style="transform: ?scaleX\([^)]*\);?"/, '').trim() + '\n';
-    if (!html.includes(esc(translations[p.lang].faqs[1][0]).slice(0, 12)) || html.includes('ARISE_PRERENDER')) throw new Error(`${p.path}: not rendered`);
+    if (!html.includes(p.page === 'home' ? 'class="faq-answer"' : 'class="perm-row"') || html.split('<main').length !== 2 || html.includes('ARISE_PRERENDER')) throw new Error(`${p.path}: not rendered`);
     const file = join(ROOT, p.path, 'index.html');
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, html);

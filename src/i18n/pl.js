@@ -119,6 +119,7 @@ faqs: [
 ['Jakie języki są obsługiwane?', '19 języków, w tym English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी i 日本語.'],
 ],
 
+footer_by: 'Opracowanie:',
 footer_tagline: 'Budzik offline dla Androida.',
 footer_links: 'Odkryj', footer_contact: 'Kontakt', footer_email: 'Wsparcie',
 footer_rights: 'Wszelkie prawa zastrzeżone.',

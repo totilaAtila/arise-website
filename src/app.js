@@ -79,9 +79,6 @@ function icon(name, size = 22) {
 /* ---------- State ---------- */
 // Every page and language has its own address and its own HTML file, written by tools/prerender.mjs:
 // "/", "/privacy", "/ro", "/ro/privacy". Google Play links to /privacy, so it must keep working.
-function routeFromPath() {
-  return /^(\/[a-z]{2})?\/privacy(-policy)?\/?$/.test(window.location.pathname) ? 'privacy' : 'home';
-}
 function pagePath(page, lang) {
   return ((lang === 'en' ? '' : '/' + lang) + (page === 'privacy' ? '/privacy' : '')) || '/';
 }
@@ -89,7 +86,7 @@ function pagePath(page, lang) {
 const state = {
   lang: detectLang(),
   theme: (() => { try { return localStorage.getItem('arise-theme') || 'dark'; } catch (e) { return 'dark'; } })(),
-  page: routeFromPath(),
+  page: document.getElementById('page-privacy') ? 'privacy' : 'home', // each HTML file holds one page
   gallery: 0,
   // All answers are open in the prerendered HTML, so that readers without JavaScript get them.
   faqOpen: window.ARISE_PRERENDER ? translations.en.faqs.map(() => true) : { 0: true },
@@ -100,6 +97,7 @@ let t = translations[state.lang] || translations.en;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const onHome = state.page === 'home';
 
 // On narrow screens the feature list is collapsed into accordions — 22 stacked cards
 // is a very long scroll on a phone.
@@ -211,7 +209,6 @@ function cardHTML(ic, title, text) {
 function renderLists() {
   $('#why-grid').innerHTML = (t.why || []).map((w) => cardHTML(w[0], w[1], w[2])).join('');
   $('#privacy-grid').innerHTML = (t.cards || []).map((c) => cardHTML(c[0], c[1], c[2])).join('');
-  $('#policy-grid').innerHTML = (t.cards || []).map((c) => cardHTML(c[0], c[1], c[2])).join('');
 
   $('#themes-row').innerHTML = THEME_SHOTS.map((src, i) => {
     const label = (t.theme_names || [])[i] || '';
@@ -241,9 +238,16 @@ function renderLists() {
       <h3 class="faq-q"><button class="faq-btn" aria-expanded="${!!state.faqOpen[i]}"><span>${f[0]}</span><span class="chev">${icon('chevronDown', 20)}</span></button></h3>
       <p class="faq-answer" ${state.faqOpen[i] ? '' : 'hidden'}>${f[1]}</p>
     </article>`).join('');
+}
 
+function renderPolicy() {
+  $('#policy-grid').innerHTML = (t.cards || []).map((c) => cardHTML(c[0], c[1], c[2])).join('');
   $('#perm-list').innerHTML = PERMISSION_CODES.map((code, i) =>
     `<div class="perm-row"><code>${code}</code><p>${(t.perms || [])[i] || ''}</p></div>`).join('');
+  $('#pp-version').textContent = CONFIG.version;
+  $('#pp-updated').textContent = CONFIG.updated;
+  $('#pp-contact-mail').href = 'mailto:' + CONFIG.email;
+  $('#pp-contact-mail').textContent = CONFIG.email;
 }
 
 function renderGallery() {
@@ -262,11 +266,7 @@ function renderGallery() {
 function renderStaticRefs() {
   $$('a[data-nav="privacy"]').forEach((a) => { a.href = pagePath('privacy', state.lang); });
   $$('.js-play').forEach((a) => { a.href = CONFIG.play; });
-  $('#film-video').setAttribute('aria-label', t.film_label || '');
-  $('#pp-version').textContent = CONFIG.version;
-  $('#pp-updated').textContent = CONFIG.updated;
-  $('#pp-contact-mail').href = 'mailto:' + CONFIG.email;
-  $('#pp-contact-mail').textContent = CONFIG.email;
+  if (onHome) $('#film-video').setAttribute('aria-label', t.film_label || '');
   $('#footer-mail').href = 'mailto:' + CONFIG.email;
   $('#footer-email-1').href = 'mailto:' + CONFIG.email;
   $('#footer-email-1').textContent = CONFIG.email;
@@ -282,9 +282,13 @@ function renderAll() {
   applyStaticText();
   renderHeader();
   renderNav();
-  renderQuickPoints();
-  renderLists();
-  renderGallery();
+  if (onHome) {
+    renderQuickPoints();
+    renderLists();
+    renderGallery();
+  } else {
+    renderPolicy();
+  }
   renderStaticRefs();
   document.documentElement.classList.remove('wait'); // set in the page head; see src/page.html
 }
@@ -300,36 +304,18 @@ function scrollToId(id) {
   const y = el.getBoundingClientRect().top + window.pageYOffset - (headerOffset() - 8);
   window.scrollTo({ top: y, behavior: 'smooth' });
 }
-function showPage(page, push) {
-  state.page = page;
-  $('#page-home').hidden = page !== 'home';
-  $('#page-privacy').hidden = page === 'home';
-  // "/" and "/privacy" follow the visitor's own language, so only an address with a language keeps one.
-  if (push) pushPath(pagePath(page, pathLang() || 'en'), window.location.search);
-  renderTitle();
-  if (push) window.scrollTo({ top: 0, behavior: 'smooth' });
-  renderNav();
-  onScroll();
-}
 function pushPath(path, search) {
   if (window.location.pathname === path && window.location.search === search) return;
   try { history.pushState({}, '', path + search); } catch (e) {}
 }
-function goHome() { showPage('home', true); }
-function goPrivacy() { showPage('privacy', true); }
-window.addEventListener('popstate', () => {
-  state.lang = detectLang();
-  showPage(routeFromPath(), false);
-  renderAll();
-});
+window.addEventListener('popstate', () => { state.lang = detectLang(); renderAll(); onScroll(); });
 function navTarget(target) {
   closeMenus();
-  if (target === 'home') return goHome();
-  if (target === 'privacy') return goPrivacy();
-  if (target && target[0] === '#') {
-    const id = target.slice(1);
-    if (state.page !== 'home') { goHome(); setTimeout(() => scrollToId(id), 60); } else scrollToId(id);
-  }
+  const hash = target[0] === '#' ? target : '';
+  if (hash && document.getElementById(hash.slice(1))) return scrollToId(hash.slice(1));
+  if (!hash && onHome) return window.scrollTo({ top: 0, behavior: 'smooth' });
+  // "/" follows the visitor's own language, so only an address with a language keeps one.
+  window.location.href = pagePath('home', pathLang() || 'en') + window.location.search + hash;
 }
 function closeMenus() { $('#lang-menu').hidden = true; $('#lang-btn').setAttribute('aria-expanded', 'false'); $('#mobile-menu').hidden = true; $('#menu-btn').setAttribute('aria-expanded', 'false'); }
 
@@ -341,7 +327,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (el.tagName === 'A') {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // opens in a new tab, as any link
+    if (el.dataset.nav || e.metaKey || e.ctrlKey || e.shiftKey) return; // an ordinary link
     e.preventDefault();
   }
   if (el.dataset.nav) navTarget(el.dataset.nav);
@@ -365,8 +351,8 @@ document.addEventListener('click', (e) => {
 
 $('#lang-btn').addEventListener('click', (e) => { e.stopPropagation(); const m = $('#lang-menu'); m.hidden = !m.hidden; $('#lang-btn').setAttribute('aria-expanded', String(!m.hidden)); });
 $('#menu-btn').addEventListener('click', (e) => { e.stopPropagation(); const m = $('#mobile-menu'); m.hidden = !m.hidden; $('#menu-btn').setAttribute('aria-expanded', String(!m.hidden)); });
-$('#gal-prev').addEventListener('click', () => { const n = (t.shots || []).length; state.gallery = (state.gallery - 1 + n) % n; renderGallery(); });
-$('#gal-next').addEventListener('click', () => { const n = (t.shots || []).length; state.gallery = (state.gallery + 1) % n; renderGallery(); });
+if (onHome) $('#gal-prev').addEventListener('click', () => { const n = (t.shots || []).length; state.gallery = (state.gallery - 1 + n) % n; renderGallery(); });
+if (onHome) $('#gal-next').addEventListener('click', () => { const n = (t.shots || []).length; state.gallery = (state.gallery + 1) % n; renderGallery(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
 $('#back-to-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
@@ -386,11 +372,10 @@ window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 
 // Swapping between the accordion and the full list changes the markup, so re-render.
-const onBreakpoint = () => { renderLists(); onScroll(); };
+const onBreakpoint = () => { if (onHome) renderLists(); onScroll(); };
 if (narrow.addEventListener) narrow.addEventListener('change', onBreakpoint);
 else narrow.addListener(onBreakpoint); // Safari < 14
 
 renderAll();
-$('#page-home').hidden = state.page !== 'home';
-$('#page-privacy').hidden = state.page === 'home';
+if (window.location.hash.length > 1) scrollToId(window.location.hash.slice(1));
 onScroll();

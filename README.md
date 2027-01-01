@@ -51,10 +51,9 @@ object at the top of `src/app.js`.
   → the device languages from `navigator.languages`, in the user's own priority order →
   English. Regional tags fold to their base language (`de-AT` → `de`, `fr-CA` → `fr`).
 - **Routes** — `/` and `/privacy` (plus the legacy `/privacy-policy`), and the same under each
-  language (`/de`, `/de/privacy`), are real, linkable URLs,
-  resolved by `routeFromPath()` on load and by `history.pushState` when navigating. Browser
-  back/forward works and any `?lang=` query is preserved. The privacy URL is the one published
-  on Google Play, so it must keep resolving directly to the policy.
+  language (`/de`, `/de/privacy`). Each has its own HTML file with only that page's text, and moving
+  between them is an ordinary page load. Choosing a language changes the address without a reload.
+  The `/privacy` address is the one published on Google Play, so it must keep working.
 - **Scroll indicator** — the nav entry for the current section is underlined and a progress bar
   sits on the bottom edge of the header. Nav entries are kept in document order so the
   indicator only moves forward; `#themes` folds into the Gallery entry.

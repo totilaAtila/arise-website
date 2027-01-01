@@ -119,6 +119,7 @@ export default {
     ['Quelles langues sont prises en charge ?', '19 langues, dont English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी et 日本語.'],
     ],
 
+  footer_by: 'par',
   footer_tagline: 'Un réveil hors ligne pour Android.',
   footer_links: 'Explorer', footer_contact: 'Contact', footer_email: 'Assistance',
   footer_rights: 'Tous droits réservés.',

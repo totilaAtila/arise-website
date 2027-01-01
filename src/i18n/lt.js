@@ -119,6 +119,7 @@ faqs: [
 ['Kokios kalbos palaikomos?', '19 kalbų, tarp jų English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी ir 日本語.'],
 ],
 
+footer_by: 'Kūrimas:',
 footer_tagline: 'Android žadintuvas, veikiantis be interneto.',
 footer_links: 'Naršyk', footer_contact: 'Kontaktai', footer_email: 'Pagalba',
 footer_rights: 'Visos teisės saugomos.',
