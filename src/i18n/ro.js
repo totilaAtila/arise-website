@@ -119,6 +119,7 @@ faqs: [
 ['Ce limbi sunt acceptate?', '19 limbi, printre care English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी și 日本語.'],
 ],
 
+footer_by: 'de',
 footer_tagline: 'Un ceas cu alarmă offline pentru Android.',
 footer_links: 'Explorează', footer_contact: 'Contact', footer_email: 'Asistență',
 footer_rights: 'Toate drepturile rezervate.',

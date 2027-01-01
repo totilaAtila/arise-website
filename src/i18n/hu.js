@@ -119,6 +119,7 @@ faqs: [
 ['Milyen nyelveket támogat?', '19 nyelv, köztük English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी és 日本語.'],
 ],
 
+footer_by: 'Készítette:',
 footer_tagline: 'Offline ébresztőóra Androidra.',
 footer_links: 'Felfedezés', footer_contact: 'Kapcsolat', footer_email: 'Támogatás',
 footer_rights: 'Minden jog fenntartva.',

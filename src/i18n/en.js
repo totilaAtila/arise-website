@@ -1,7 +1,7 @@
 // Arise — English copy.
 // Structure must stay identical across every language file (see src/i18n/index.js).
 export default {
-    meta_title: 'Arise: free alarm clock for Android, no ads',
+    meta_title: 'Arise – Alarm Clock & Timer for Android | Free, no ads',
     meta_desc: 'Free Android alarm clock: a gentle wake-up that slowly grows, wake-up tasks for heavy sleepers and 21 themes, or your own. No ads, no account, works offline.',
     nav_features: 'Features', nav_gallery: 'Gallery', nav_privacy: 'Privacy', nav_faq: 'FAQ',
     nav_home: 'Home', nav_policy: 'Policy', nav_permissions: 'Permissions', nav_contact: 'Contact',
@@ -119,6 +119,7 @@ export default {
           ['Which languages are supported?', '19 languages, including English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी and 日本語.'],
         ],
 
+    footer_by: 'by',
     footer_tagline: 'An offline alarm clock for Android.',
     footer_links: 'Explore', footer_contact: 'Contact', footer_email: 'Support',
     footer_rights: 'All rights reserved.',

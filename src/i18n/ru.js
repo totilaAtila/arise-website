@@ -119,6 +119,7 @@ faqs: [
 ['Какие языки поддерживаются?', '19 языков, включая English, Română, Polski, Magyar, Deutsch, Русский, Português, Ελληνικά, हिन्दी и 日本語.'],
 ],
 
+footer_by: 'Разработка:',
 footer_tagline: 'Офлайн-будильник для Android.',
 footer_links: 'Разделы', footer_contact: 'Контакты', footer_email: 'Поддержка',
 footer_rights: 'Все права защищены.',
