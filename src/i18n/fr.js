@@ -9,19 +9,28 @@ export default {
   hero_title_a: 'Réveil en douceur.', hero_title_b: 'Gardez le contrôle.',
   hero_sub: 'Un réveil pour Android qui vous tire du sommeil en douceur, avec des thèmes personnalisés, un minuteur et un chronomètre. Sans compte, sans suivi — tout reste sur votre appareil.',
   cta_play: 'Installez depuis Google Play',
-  hero_note: 'Gratuit pour tous. Fonctionne entièrement hors ligne.',
+  hero_note: 'Gratuit. Sans publicité, sans abonnement, sans compte.',
   qp_alarms: 'Alarmes multiples', qp_themes: 'Thèmes personnalisés', qp_volume: 'Volume progressif', qp_privacy: 'Aucun suivi',
+
+    who_title: 'À quoi ressemblent vos matins ?', who_sub: 'Une seule application gratuite, trois façons de sortir du lit.',
+    who: [
+        ['Si les réveils vous font sursauter', 'Le son commence presque en silence et monte peu à peu, pendant que l\'écran s\'éclaire comme un lever de soleil.', ['Des mélodies calmes, composées pour Arise', 'Vous choisissez la lenteur de la montée', 'Un grand bouton de répétition, facile à trouver à moitié endormi']],
+        ['Si rien ne vous réveille', 'L\'alarme ne s\'arrête qu\'après un geste qui vous réveille vraiment.', ['Résolvez trois additions, secouez le téléphone ou touchez les nombres dans l\'ordre', 'Un coq difficile à ignorer', 'Monte jusqu\'au volume d\'alarme maximal']],
+        ['Si vous aimez les belles choses', 'Votre thème est là quand vous réglez l\'alarme et quand elle vous réveille.', ['21 thèmes prêts à l\'emploi', 'Vos propres couleurs, choisies librement ou tirées d\'une photo', 'Des bulles de verre, ou d\'air qui remonte dans l\'eau']],
+    ],
+    film_title: 'À voir en 36 secondes.', film_sub: 'Réalisé avec de vrais écrans de l\'application.', film_label: 'Clip de présentation d\'Arise',
+    theme_names: ['Braise', 'Méduse', 'Heure bleue', 'Aurore boréale', 'Fjord', 'Lavande'],
 
   why_eyebrow: 'Aperçu', why_title: 'Pensé pour vos matins.', why_sub: 'L\'essentiel, sans le superflu.',
   why: [
     ['sunrise', 'Réveil progressif', 'Le volume monte et le thème s\'éclaircit peu à peu : l\'alarme vous réveille en douceur au lieu de vous brusquer.'],
-    ['music', 'Les sons de votre choix', 'Choisissez une sonnerie intégrée ou n\'importe quel fichier audio de votre appareil, avec un son différent par alarme.'],
+    ['music', 'Les sons de votre choix', 'Douze sonneries intégrées ou n\'importe quel fichier audio de votre appareil, avec un son différent par alarme.'],
     ['palette', 'Des thèmes à votre image', 'Des dégradés prédéfinis ou un thème que vous composez vous-même, sur trois zones de couleur.'],
     ['globe', 'Votre langue', '19 langues, de l\'anglais au japonais — changez quand vous voulez.'],
     ],
 
   gallery_eyebrow: 'Galerie', gallery_title: 'Vu de l\'intérieur.', gallery_sub: 'Les alarmes, thèmes et outils tels qu\'ils apparaissent sur votre téléphone.',
-  themes_eyebrow: 'Thèmes', themes_title: 'Une application, toutes vos humeurs.', themes_sub: 'Des préréglages comme Classic, Aurora, Sunrise, Ocean, Green et Black — ou composez votre propre thème.',
+  themes_eyebrow: 'Thèmes', themes_title: 'Une application, toutes vos humeurs.', themes_sub: 'Quinze nouveaux thèmes dans la Collection Arise, six classiques et autant de thèmes à vous que vous voulez.',
   gallery_prev: 'Précédent', gallery_next: 'Suivant',
   shots: [
     ['Accueil', 'Vos alarmes en un coup d\'œil, sur un dégradé animé.'],
@@ -45,9 +54,11 @@ export default {
   groups: [
     ['Réveils intelligents', [
       ['bell', 'Alarmes multiples', 'Créez et gérez autant d\'alarmes que nécessaire.'],
-      ['music', 'Sonneries intégrées', 'Un ensemble de sons d\'alarme prêts à l\'emploi.'],
+      ['music', 'Sonneries intégrées', 'Onze mélodies, de la boîte à musique au ukulélé ensoleillé, et un coq.'],
      ['fileMusic', 'Fichier audio personnel', 'Utilisez tout fichier audio de votre appareil comme sonnerie.'],
       ['sparkles', 'Une sonnerie par alarme', 'Attribuez un son différent à chaque alarme.'],
+      ['sum', 'Défi au réveil', 'Trois additions, une bonne secousse ou des nombres dans l\'ordre avant que l\'alarme s\'arrête.'],
+      ['bell', 'Le coq', 'Pour les matins où une mélodie calme ne suffit pas.'],
       ]],
     ['Matins en douceur', [
       ['volume', 'Volume progressif', 'Le volume monte doucement jusqu\'au maximum.'],
@@ -62,8 +73,8 @@ export default {
       ['hand', 'Navigation par balayage', 'Passez de l\'horloge au minuteur et au chronomètre d\'un balayage.'],
       ]],
     ['À votre image', [
-      ['palette', 'Thèmes prédéfinis', 'Plusieurs dégradés prédéfinis au choix.'],
-      ['sparkles', 'Éditeur de thèmes', 'Composez vos propres thèmes : lumière, couleur, taille et effet verre, en direct.'],
+      ['palette', 'Thèmes prédéfinis', '21 thèmes au choix, pour toutes les humeurs.'],
+      ['sparkles', 'Éditeur de thèmes', 'Composez vos thèmes et voyez aussitôt changer la lumière, la couleur, la taille et les bulles.'],
       ['palette', 'Trois zones de couleur', 'Réglez le haut, le milieu et le bas du dégradé.'],
       ['settings', 'Réglage fin', 'Ajustez chaque couleur jusqu\'au résultat voulu.'],
       ['calendar', 'Format de l\'heure', '12 ou 24 heures, à votre convenance.'],
@@ -90,7 +101,8 @@ export default {
 
   faq_eyebrow: 'FAQ', faq_title: 'Questions et réponses.', faq_sub: 'Ce que l\'on demande le plus souvent.',
   faqs: [
-    ['L\'application est-elle gratuite ?', 'Oui. Toutes les fonctionnalités sont gratuites.'],
+    ['L\'application est-elle gratuite ?', 'Oui. Toutes les fonctionnalités sont gratuites, sans publicité ni abonnement.'],
+    ['Je n\'entends pas mes réveils. Est-ce que ça m\'aidera ?', 'Choisissez le coq et activez un défi au réveil. L\'alarme sonne alors jusqu\'à ce que vous ayez résolu trois additions, secoué le téléphone ou touché les nombres dans l\'ordre. La répétition reste toujours possible.'],
     ['Où puis-je la télécharger ?', 'Sur Google Play.'],
     ['Fonctionne-t-elle hors ligne ?', 'Oui. Arise fonctionne entièrement hors ligne, sans compte.'],
     ['Les alarmes sonnent-elles en mode Ne pas déranger ?', 'Oui. Les alarmes sonnent même en mode Ne pas déranger.'],

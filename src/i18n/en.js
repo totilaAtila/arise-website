@@ -9,19 +9,28 @@ export default {
     hero_title_a: 'Wake up gently.', hero_title_b: 'Stay in control.',
     hero_sub: 'An alarm clock for Android with gradual wake-ups, custom themes, a timer and a stopwatch. No account, no tracking — everything stays on your device.',
     cta_play: 'Get it on Google Play',
-    hero_note: 'Free for everyone. Works fully offline.',
+    hero_note: 'Free. No ads, no subscription, no account.',
     qp_alarms: 'Multiple alarms', qp_themes: 'Custom themes', qp_volume: 'Gradual volume', qp_privacy: 'No tracking',
+
+    who_title: 'Which morning is yours?', who_sub: 'One free app, three ways to get out of bed.',
+    who: [
+        ['If alarms make you jump', 'The sound starts almost silent and grows little by little, while the screen brightens like a sunrise.', ['Calm tunes composed for Arise', 'You choose how slowly it gets louder', 'A big snooze button, easy to hit half asleep']],
+        ['If you sleep through everything', 'The alarm stops only after you have done something that wakes you up.', ['Solve three sums, shake the phone or tap the numbers in order', 'A rooster that is hard to ignore', 'Rises to full alarm volume']],
+        ['If looks matter to you', 'Your theme is there when you set the alarm and when it wakes you.', ['21 themes ready to use', 'Your own colours, from scratch or from a photo', 'Glass bubbles, or air rising through water']],
+    ],
+    film_title: 'See it in 36 seconds.', film_sub: 'Made with real screens from the app.', film_label: 'Arise promo clip',
+    theme_names: ['Ember', 'Jellyfish', 'Blue Hour', 'Northern Lights', 'Fjord', 'Lavender'],
 
     why_eyebrow: 'Overview', why_title: 'Built around your morning.', why_sub: 'The essentials, without the noise.',
     why: [
           ['sunrise', 'Gradual wake-up', 'Volume and the theme rise slowly, so the alarm eases you awake instead of jolting you.'],
-          ['music', 'Sounds you choose', 'Pick from built-in tones or any audio file on your device, and set a different one per alarm.'],
+          ['music', 'Sounds you choose', 'Twelve built-in tones or any audio file on your device, with a different one for each alarm.'],
           ['palette', 'Themes that fit you', 'Preset gradients or a theme you build yourself, across three colour zones.'],
           ['globe', 'Your language', '19 languages, from English to Japanese — switch any time.'],
         ],
 
     gallery_eyebrow: 'Gallery', gallery_title: 'A look inside.', gallery_sub: 'The alarms, themes and tools as they appear on your phone.',
-    themes_eyebrow: 'Themes', themes_title: 'One app, every mood.', themes_sub: 'Presets like Classic, Aurora, Sunrise, Ocean, Green and Black — or build your own.',
+    themes_eyebrow: 'Themes', themes_title: 'One app, every mood.', themes_sub: 'Fifteen new themes in the Arise Collection, six classics, and as many of your own as you like.',
     gallery_prev: 'Previous', gallery_next: 'Next',
     shots: [
           ['Home', 'Your alarms at a glance, over a living gradient.'],
@@ -45,9 +54,11 @@ export default {
     groups: [
           ['Smart wake-ups', [
                   ['bell', 'Multiple alarms', 'Create and manage as many alarms as you need.'],
-                  ['music', 'Built-in tones', 'A set of alarm sounds ready to use.'],
+                  ['music', 'Built-in tones', 'Eleven tunes, from a soft music box to sunny ukulele, and a rooster.'],
                   ['fileMusic', 'Custom audio file', 'Use any audio file on your device as a tone.'],
                   ['sparkles', 'Tone per alarm', 'Assign a different sound to each alarm.'],
+                  ['sum', 'Wake-up task', 'Three sums, a good shake or numbers in order before the alarm turns off.'],
+                  ['bell', 'Rooster', 'For mornings when a calm tune is not enough.'],
                 ]],
           ['Gentle mornings', [
                   ['volume', 'Gradual volume', 'Sound fades in from quiet to full.'],
@@ -62,8 +73,8 @@ export default {
                   ['hand', 'Swipe navigation', 'Move between clock, timer and stopwatch with a swipe.'],
                 ]],
           ['Make it yours', [
-                  ['palette', 'Preset themes', 'Several gradient presets to choose from.'],
-                  ['sparkles', 'Theme editor', 'Build your own themes with live light, colour, size and glass controls.'],
+                  ['palette', 'Preset themes', '21 themes to choose from, in every mood.'],
+                  ['sparkles', 'Theme editor', 'Build your own themes with light, colour, size and bubble controls, live on screen.'],
                   ['palette', 'Three colour zones', 'Set the top, middle and bottom of the gradient.'],
                   ['settings', 'Fine-tune', 'Adjust each colour until it feels right.'],
                   ['calendar', 'Time format', '12- or 24-hour, your choice.'],
@@ -90,7 +101,8 @@ export default {
 
     faq_eyebrow: 'FAQ', faq_title: 'Questions & answers.', faq_sub: 'The things people ask most.',
     faqs: [
-          ['Is the app free?', 'Yes. Every feature is free.'],
+          ['Is the app free?', 'Yes. Every feature is free, with no ads and no subscription.'],
+          ['I sleep through alarms. Will this help?', 'Choose the rooster and turn on a wake-up task. The alarm then keeps ringing until you solve three sums, shake the phone or tap the numbers in order. Snooze always works.'],
           ['Where can I download it?', 'On Google Play.'],
           ['Does it work offline?', 'Yes. Arise runs fully offline and needs no account.'],
           ['Will alarms ring in Do Not Disturb?', 'Yes. Alarms are set to sound through Do Not Disturb.'],

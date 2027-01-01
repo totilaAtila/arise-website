@@ -9,19 +9,28 @@ hero_pill: 'Bezsaistes modinātājs Android ierīcēm',
 hero_title_a: 'Mosties maigi.', hero_title_b: 'Kontrole paliek tev.',
 hero_sub: 'Modinātājs Android ierīcēm ar pakāpenisku modināšanu, pielāgojamiem motīviem, taimeri un hronometru. Bez konta, bez izsekošanas — viss paliek tavā ierīcē.',
 cta_play: 'Instalē no Google Play',
-hero_note: 'Bez maksas ikvienam. Darbojas pilnībā bezsaistē.',
+hero_note: 'Bez maksas. Bez reklāmām, bez abonementa, bez konta.',
 qp_alarms: 'Vairāki modinātāji', qp_themes: 'Pielāgoti motīvi', qp_volume: 'Pakāpenisks skaļums', qp_privacy: 'Bez izsekošanas',
+
+    who_title: 'Kāds ir tavs rīts?', who_sub: 'Viena bezmaksas lietotne, trīs veidi, kā izkāpt no gultas.',
+    who: [
+        ['Ja modinātājs tevi izbiedē', 'Skaņa sākas gandrīz nedzirdami un pamazām pieaug, bet ekrāns kļūst gaišāks kā saullēktā.', ['Mierīgas melodijas, radītas Arise', 'Tu izvēlies, cik lēni skaņa pieaug', 'Liela atlikšanas poga, ko viegli atrast pusmiegā']],
+        ['Ja tevi nekas nepamodina', 'Modinātājs apklust tikai tad, kad esi izdarījis kaut ko, kas tiešām pamodina.', ['Atrisini trīs saskaitīšanas uzdevumus, sakrati tālruni vai pieskaries skaitļiem pēc kārtas', 'Gailis, kuru grūti nesadzirdēt', 'Pieaug līdz pilnam modinātāja skaļumam']],
+        ['Ja tev svarīgs izskats', 'Tavs motīvs ir redzams gan tad, kad iestati modinātāju, gan tad, kad tas tevi modina.', ['21 gatavs motīvs', 'Tavas krāsas, brīvi izvēlētas vai no fotogrāfijas', 'Stikla burbuļi vai gaiss, kas ceļas ūdenī']],
+    ],
+    film_title: 'Apskati 36 sekundēs.', film_sub: 'Veidots no īstiem lietotnes ekrāniem.', film_label: 'Arise reklāmas klips',
+    theme_names: ['Kvēlošas ogles', 'Medūza', 'Zilā stunda', 'Ziemeļblāzma', 'Fjords', 'Lavanda'],
 
 why_eyebrow: 'Pārskats', why_title: 'Veidots tavam rītam.', why_sub: 'Tikai būtiskais, bez trokšņa.',
 why: [
 ['sunrise', 'Pakāpeniska modināšana', 'Skaļums lēni pieaug un motīvs kļūst gaišāks, tāpēc modinātājs pamodina maigi, nevis izrauj no miega.'],
-['music', 'Skaņas pēc tavas izvēles', 'Izvēlies kādu no iebūvētajiem signāliem vai jebkuru audio failu ierīcē, katram modinātājam savu.'],
+['music', 'Skaņas pēc tavas izvēles', 'Divpadsmit iebūvēti signāli vai jebkurš audio fails ierīcē, katram modinātājam savs.'],
 ['palette', 'Motīvi, kas tev der', 'Gatavi gradienti vai paša veidots motīvs trīs krāsu zonās.'],
 ['globe', 'Tava valoda', '19 valodas, no angļu līdz japāņu valodai — maini jebkurā brīdī.'],
 ],
 
 gallery_eyebrow: 'Galerija', gallery_title: 'Ieskats lietotnē.', gallery_sub: 'Modinātāji, motīvi un rīki tādi, kādi tie izskatās tavā tālrunī.',
-themes_eyebrow: 'Motīvi', themes_title: 'Viena lietotne, daudz noskaņu.', themes_sub: 'Gatavi motīvi Classic, Aurora, Sunrise, Ocean, Green un Black — vai izveido savējo.',
+themes_eyebrow: 'Motīvi', themes_title: 'Viena lietotne, daudz noskaņu.', themes_sub: 'Piecpadsmit jauni motīvi Arise kolekcijā, seši klasiskie un tik daudz savu, cik vēlies.',
 gallery_prev: 'Atpakaļ', gallery_next: 'Tālāk',
 shots: [
 ['Sākuma ekrāns', 'Tavi modinātāji vienā acu uzmetienā uz dzīva gradienta.'],
@@ -45,9 +54,11 @@ features_eyebrow: 'Funkcijas', features_title: 'Viss vienuviet.', features_sub: 
 groups: [
 ['Gudra modināšana', [
 ['bell', 'Vairāki modinātāji', 'Izveido un pārvaldi tik daudz modinātāju, cik vajag.'],
-['music', 'Iebūvētie signāli', 'Gatavu modinātāja skaņu kopums.'],
+['music', 'Iebūvētie signāli', 'Vienpadsmit melodijas, no klusas mūzikas lādītes līdz priecīgai ukulelei, un gailis.'],
 ['fileMusic', 'Savs audio fails', 'Izmanto par signālu jebkuru audio failu savā ierīcē.'],
 ['sparkles', 'Savs signāls katram', 'Piešķir katram modinātājam citu skaņu.'],
+['sum', 'Modināšanas uzdevums', 'Trīs saskaitīšanas uzdevumi, kārtīga pakratīšana vai skaitļi pēc kārtas, pirms modinātājs izslēdzas.'],
+['bell', 'Gailis', 'Rītiem, kad ar mierīgu melodiju nepietiek.'],
 ]],
 ['Maigi rīti', [
 ['volume', 'Pakāpenisks skaļums', 'Skaļums pieaug no klusa līdz pilnam.'],
@@ -62,8 +73,8 @@ groups: [
 ['hand', 'Navigācija ar vilkšanu', 'Pārslēdzies starp pulksteni, taimeri un hronometru ar vilkšanu.'],
 ]],
 ['Pielāgo sev', [
-['palette', 'Gatavi motīvi', 'Izvēlies kādu no vairākiem gradientu motīviem.'],
-['sparkles', 'Motīvu redaktors', 'Veido savus motīvus, reāllaikā regulējot gaismu, krāsu, izmēru un stikla efektu.'],
+['palette', 'Gatavi motīvi', '21 motīvs jebkurai noskaņai.'],
+['sparkles', 'Motīvu redaktors', 'Veido savus motīvus un uzreiz redzi, kā mainās gaisma, krāsa, izmērs un burbuļi.'],
 ['palette', 'Trīs krāsu zonas', 'Iestati gradienta augšu, vidu un apakšu.'],
 ['settings', 'Precizēšana', 'Pielāgo katru krāsu, līdz tā šķiet īstā.'],
 ['calendar', 'Laika formāts', '12 vai 24 stundas — kā vēlies.'],
@@ -90,7 +101,8 @@ cards: [
 
 faq_eyebrow: 'Jautājumi', faq_title: 'Jautājumi un atbildes.', faq_sub: 'Tas, ko jautā visbiežāk.',
 faqs: [
-['Vai lietotne ir bez maksas?', 'Jā. Visas funkcijas ir bez maksas.'],
+['Vai lietotne ir bez maksas?', 'Jā. Visas funkcijas ir bez maksas, bez reklāmām un bez abonementa.'],
+['Es neatmostos no modinātāja. Vai tas palīdzēs?', 'Izvēlies gaili un ieslēdz modināšanas uzdevumu. Modinātājs zvanīs, līdz atrisināsi trīs saskaitīšanas uzdevumus, sakratīsi tālruni vai pieskarsies skaitļiem pēc kārtas. Atlikt var vienmēr.'],
 ['Kur to var lejupielādēt?', 'Google Play.'],
 ['Vai tā darbojas bezsaistē?', 'Jā. Arise darbojas pilnībā bezsaistē, un konts nav vajadzīgs.'],
 ['Vai modinātāji zvana režīmā “Netraucēt”?', 'Jā. Modinātāji ir iestatīti tā, lai skanētu arī režīmā “Netraucēt”.'],

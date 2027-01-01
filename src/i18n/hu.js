@@ -9,19 +9,28 @@ hero_pill: 'Offline ébresztőóra Androidra',
 hero_title_a: 'Ébredj gyengéden.', hero_title_b: 'Tartsd kézben.',
 hero_sub: 'Ébresztőóra Androidra fokozatos ébresztéssel, egyéni témákkal, időzítővel és stopperrel. Fiók és követés nélkül — minden a készülékeden marad.',
 cta_play: 'Telepítsd a Google Playről',
-hero_note: 'Mindenkinek ingyenes. Teljesen offline működik.',
+hero_note: 'Ingyenes. Nincs reklám, nincs előfizetés, nincs fiók.',
 qp_alarms: 'Több ébresztő', qp_themes: 'Egyéni témák', qp_volume: 'Fokozatos hangerő', qp_privacy: 'Nincs követés',
+
+    who_title: 'Milyen a te reggeled?', who_sub: 'Egy ingyenes alkalmazás, három út az ágyból.',
+    who: [
+        ['Ha az ébresztő mindig megijeszt', 'A hang szinte némán indul, és apránként erősödik, közben a képernyő úgy világosodik, mint napfelkeltekor.', ['Nyugodt dallamok, kifejezetten az Arise-hoz', 'Te döntöd el, milyen lassan erősödjön', 'Nagy szundi gomb, félálomban is könnyű eltalálni']],
+        ['Ha semmi sem ébreszt fel', 'Az ébresztő csak akkor hallgat el, ha tettél valamit, ami tényleg felébreszt.', ['Oldj meg három összeadást, rázd meg a telefont, vagy koppints sorban a számokra', 'Kakas, amit nehéz nem meghallani', 'A teljes ébresztési hangerőig erősödik']],
+        ['Ha a látvány is számít', 'A témád ott van, amikor beállítod az ébresztőt, és akkor is, amikor felébreszt.', ['21 kész téma', 'Saját színek, szabadon választva vagy egy fotóból', 'Üvegbuborékok vagy a vízben felszálló levegő']],
+    ],
+    film_title: 'Nézd meg 36 másodpercben.', film_sub: 'Az alkalmazás valódi képernyőivel készült.', film_label: 'Az Arise bemutató klipje',
+    theme_names: ['Parázs', 'Medúza', 'Kék óra', 'Sarki fény', 'Fjord', 'Levendula'],
 
 why_eyebrow: 'Áttekintés', why_title: 'A reggeledre tervezve.', why_sub: 'A lényeg, felesleges zaj nélkül.',
 why: [
 ['sunrise', 'Fokozatos ébresztés', 'A hangerő és a téma lassan erősödik, így az ébresztő gyengéden ébreszt, nem riaszt fel.'],
-['music', 'Az általad választott hangok', 'Válassz a beépített hangok közül vagy bármely hangfájlból, ébresztőnként külön.'],
+['music', 'Az általad választott hangok', 'Tizenkét beépített hang vagy bármely hangfájl a készülékedről, ébresztőnként külön.'],
 ['palette', 'Hozzád illő témák', 'Előre beállított színátmenetek vagy saját téma, három színzónában.'],
 ['globe', 'A te nyelved', '19 nyelv, az angoltól a japánig — bármikor válts.'],
 ],
 
 gallery_eyebrow: 'Galéria', gallery_title: 'Pillants be.', gallery_sub: 'Az ébresztők, témák és eszközök úgy, ahogy a telefonon megjelennek.',
-themes_eyebrow: 'Témák', themes_title: 'Egy alkalmazás, minden hangulat.', themes_sub: 'Előbeállítások: Classic, Aurora, Sunrise, Ocean, Green és Black — vagy készíts sajátot.',
+themes_eyebrow: 'Témák', themes_title: 'Egy alkalmazás, minden hangulat.', themes_sub: 'Tizenöt új téma az Arise Kollekcióban, hat klasszikus, és annyi saját, amennyit csak szeretnél.',
 gallery_prev: 'Vissza', gallery_next: 'Tovább',
 shots: [
 ['Főképernyő', 'Az ébresztőid egy pillantásra, élő színátmeneten.'],
@@ -45,9 +54,11 @@ features_eyebrow: 'Funkciók', features_title: 'Minden egy helyen.', features_su
 groups: [
 ['Okos ébresztés', [
 ['bell', 'Több ébresztő', 'Hozz létre és kezelj annyi ébresztőt, amennyire szükséged van.'],
-['music', 'Beépített hangok', 'Használatra kész ébresztőhangok.'],
+['music', 'Beépített hangok', 'Tizenegy dallam a halk zenélő doboztól a vidám ukuleléig, és egy kakas.'],
 ['fileMusic', 'Egyéni hangfájl', 'Használj bármilyen hangfájlt a készülékedről.'],
 ['sparkles', 'Hang ébresztőnként', 'Rendelj külön hangot minden ébresztőhöz.'],
+['sum', 'Ébresztő feladat', 'Három összeadás, egy jó rázás vagy számok sorrendben, mielőtt az ébresztő elhallgat.'],
+['bell', 'Kakas', 'Azokra a reggelekre, amikor egy nyugodt dallam kevés.'],
 ]],
 ['Gyengéd reggelek', [
 ['volume', 'Fokozatos hangerő', 'A hang halkan indul, majd teljesre erősödik.'],
@@ -62,8 +73,8 @@ groups: [
 ['hand', 'Navigáció húzással', 'Válts óra, időzítő és stopper között húzással.'],
 ]],
 ['Tedd a magadévá', [
-['palette', 'Kész témák', 'Több kész színátmenet közül választhatsz.'],
-['sparkles', 'Témaszerkesztő', 'Készíts saját témákat élő fény-, szín-, méret- és üvegvezérlőkkel.'],
+['palette', 'Kész témák', '21 téma közül választhatsz, minden hangulathoz.'],
+['sparkles', 'Témaszerkesztő', 'Készíts saját témákat, és lásd azonnal, hogyan változik a fény, a szín, a méret és a buborékok.'],
 ['palette', 'Három színzóna', 'Állítsd be a színátmenet tetejét, közepét és alját.'],
 ['settings', 'Finomhangolás', 'Igazíts minden színt, amíg tökéletes nem lesz.'],
 ['calendar', 'Időformátum', '12 vagy 24 órás, ahogy tetszik.'],
@@ -90,7 +101,8 @@ cards: [
 
 faq_eyebrow: 'GYIK', faq_title: 'Kérdések és válaszok.', faq_sub: 'Amit a legtöbben kérdeznek.',
 faqs: [
-['Ingyenes az alkalmazás?', 'Igen. Minden funkció ingyenes.'],
+['Ingyenes az alkalmazás?', 'Igen. Minden funkció ingyenes, reklám és előfizetés nélkül.'],
+['Átalszom az ébresztőt. Segít ez?', 'Válaszd a kakast, és kapcsolj be egy ébresztő feladatot. Az ébresztő addig szól, amíg meg nem oldasz három összeadást, meg nem rázod a telefont, vagy sorban rá nem koppintasz a számokra. A szundi mindig működik.'],
 ['Honnan tölthetem le?', 'A Google Playről.'],
 ['Működik offline?', 'Igen. Az Arise teljesen offline fut, és nem igényel fiókot.'],
 ['Szólnak az ébresztők Ne zavarj módban?', 'Igen. Az ébresztők úgy vannak beállítva, hogy Ne zavarj módban is szóljanak.'],
