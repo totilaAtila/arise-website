@@ -1,6 +1,8 @@
 // Arise — Polish (Polski) copy.
 // Structure must stay identical across every language file (see src/i18n/index.js).
 export default {
+    meta_title: 'Arise: darmowy budzik na Androida, bez reklam',
+    meta_desc: 'Darmowy budzik na Androida: dźwięk narasta powoli, zadania na pobudkę dla śpiochów i 21 motywów albo twój własny. Bez reklam, bez konta, działa offline.',
 nav_features: 'Funkcje', nav_gallery: 'Galeria', nav_privacy: 'Prywatność', nav_faq: 'FAQ',
 nav_home: 'Start', nav_policy: 'Polityka', nav_permissions: 'Uprawnienia', nav_contact: 'Kontakt',
 theme_label: 'Motyw', theme_dark: 'Nightfall', theme_light: 'Aurora',
@@ -102,7 +104,12 @@ cards: [
 faq_eyebrow: 'FAQ', faq_title: 'Pytania i odpowiedzi.', faq_sub: 'To, o co pytają najczęściej.',
 faqs: [
 ['Czy aplikacja jest darmowa?', 'Tak. Każda funkcja jest darmowa, bez reklam i bez abonamentu.'],
+          ['Dlaczego Arise, a nie inny budzik?', 'Jedna darmowa aplikacja budzi łagodnie albo pilnuje, żebyś naprawdę wstał lub wstała, a o jej wyglądzie decydujesz ty. Nie pokazuje reklam, nie wymaga konta i nie ma dostępu do internetu.'],
 ['Przesypiam budziki. Czy to mi pomoże?', 'Wybierz koguta i włącz zadanie na pobudkę. Alarm będzie dzwonił, aż rozwiążesz trzy dodawania, potrząśniesz telefonem lub dotkniesz liczb po kolei. Drzemka działa zawsze.'],
+          ['Czy dźwięk może narastać powoli?', 'Tak. Zaczyna się prawie niesłyszalnie i narasta przez 30 do 90 sekund. Czas wybierasz dla każdego alarmu.'],
+          ['Czy mogę tworzyć własne motywy?', 'Tak. Wybierz trzy kolory albo weź je ze zdjęcia, a potem ustaw światło, rozmiar i bąbelki: szklane albo z powietrza, które unosi się w wodzie. Możesz zachować dowolną liczbę motywów. 21 jest już gotowych.'],
+          ['Czy to tylko budzik?', 'Nie. Jest też zegar światowy, minutnik i stoper z okrążeniami.'],
+          ['Na jakich telefonach działa?', 'Na telefonach z Androidem 8.0 lub nowszym. Nie ma wersji na iPhone’a.'],
 ['Skąd mogę ją pobrać?', 'Z Google Play.'],
 ['Czy działa offline?', 'Tak. Arise działa w pełni offline i nie wymaga konta.'],
 ['Czy alarmy dzwonią w trybie Nie przeszkadzać?', 'Tak. Alarmy są ustawione tak, by dzwonić mimo trybu Nie przeszkadzać.'],

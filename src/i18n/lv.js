@@ -1,6 +1,8 @@
 // Arise — Latvian (Latviešu) copy.
 // Structure must stay identical across every language file (see src/i18n/index.js).
 export default {
+    meta_title: 'Arise: bezmaksas modinātājs Android, bez reklāmām',
+    meta_desc: 'Bezmaksas modinātājs Android ierīcēm: skaņa pieaug lēnām, modināšanas uzdevumi tiem, kas guļ cieši, un 21 tēma vai tava paša. Bez reklāmām, bez konta, bezsaistē.',
 nav_features: 'Funkcijas', nav_gallery: 'Galerija', nav_privacy: 'Privātums', nav_faq: 'Jautājumi',
 nav_home: 'Sākums', nav_policy: 'Politika', nav_permissions: 'Atļaujas', nav_contact: 'Kontakti',
 theme_label: 'Motīvs', theme_dark: 'Nightfall', theme_light: 'Aurora',
@@ -102,7 +104,12 @@ cards: [
 faq_eyebrow: 'Jautājumi', faq_title: 'Jautājumi un atbildes.', faq_sub: 'Tas, ko jautā visbiežāk.',
 faqs: [
 ['Vai lietotne ir bez maksas?', 'Jā. Visas funkcijas ir bez maksas, bez reklāmām un bez abonementa.'],
+          ['Kāpēc izvēlēties Arise, nevis citu modinātāju?', 'Viena bezmaksas lietotne pamodina maigi vai parūpējas, lai tu tiešām pieceltos, un tu nosaki, kā tā izskatās. Tajā nav reklāmu, konts nav vajadzīgs, un tai nav piekļuves internetam.'],
 ['Es neatmostos no modinātāja. Vai tas palīdzēs?', 'Izvēlies gaili un ieslēdz modināšanas uzdevumu. Modinātājs zvanīs, līdz atrisināsi trīs saskaitīšanas uzdevumus, sakratīsi tālruni vai pieskarsies skaitļiem pēc kārtas. Atlikt var vienmēr.'],
+          ['Vai skaņa var pieaugt lēnām?', 'Jā. Tā sākas gandrīz nedzirdami un pieaug 30 līdz 90 sekundēs. Ilgumu izvēlies katram modinātājam atsevišķi.'],
+          ['Vai varu veidot savas tēmas?', 'Jā. Izvēlies trīs krāsas vai paņem tās no fotoattēla, tad iestati gaismu, izmēru un burbuļus: no stikla vai gaisa, kas ceļas ūdenī. Vari saglabāt tik tēmu, cik vēlies. 21 jau ir gatava.'],
+          ['Vai tas ir tikai modinātājs?', 'Nē. Ir arī pasaules pulkstenis, taimeris un hronometrs ar apļiem.'],
+          ['Kuros tālruņos tā darbojas?', 'Tālruņos ar Android 8.0 vai jaunāku versiju. iPhone versijas nav.'],
 ['Kur to var lejupielādēt?', 'Google Play.'],
 ['Vai tā darbojas bezsaistē?', 'Jā. Arise darbojas pilnībā bezsaistē, un konts nav vajadzīgs.'],
 ['Vai modinātāji zvana režīmā “Netraucēt”?', 'Jā. Modinātāji ir iestatīti tā, lai skanētu arī režīmā “Netraucēt”.'],

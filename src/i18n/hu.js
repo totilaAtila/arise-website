@@ -1,6 +1,8 @@
 // Arise — Hungarian (Magyar) copy.
 // Structure must stay identical across every language file (see src/i18n/index.js).
 export default {
+    meta_title: 'Arise: ingyenes ébresztőóra Androidra, reklám nélkül',
+    meta_desc: 'Ingyenes ébresztőóra Androidra: lassan erősödő hang, ébresztő feladatok mélyen alvóknak és 21 téma, vagy a sajátod. Reklám és fiók nélkül, offline.',
 nav_features: 'Funkciók', nav_gallery: 'Galéria', nav_privacy: 'Adatvédelem', nav_faq: 'GYIK',
 nav_home: 'Főoldal', nav_policy: 'Szabályzat', nav_permissions: 'Engedélyek', nav_contact: 'Kapcsolat',
 theme_label: 'Téma', theme_dark: 'Nightfall', theme_light: 'Aurora',
@@ -102,7 +104,12 @@ cards: [
 faq_eyebrow: 'GYIK', faq_title: 'Kérdések és válaszok.', faq_sub: 'Amit a legtöbben kérdeznek.',
 faqs: [
 ['Ingyenes az alkalmazás?', 'Igen. Minden funkció ingyenes, reklám és előfizetés nélkül.'],
+          ['Miért az Arise, és nem egy másik ébresztő?', 'Egyetlen ingyenes alkalmazás ébreszt gyengéden, vagy gondoskodik róla, hogy tényleg felkelj, és te döntöd el, hogyan nézzen ki. Nincs benne reklám, nem kell hozzá fiók, és nem fér hozzá az internethez.'],
 ['Átalszom az ébresztőt. Segít ez?', 'Válaszd a kakast, és kapcsolj be egy ébresztő feladatot. Az ébresztő addig szól, amíg meg nem oldasz három összeadást, meg nem rázod a telefont, vagy sorban rá nem koppintasz a számokra. A szundi mindig működik.'],
+          ['Erősödhet lassan a hang?', 'Igen. Szinte némán indul, és 30–90 másodperc alatt erősödik fel. Az időt minden ébresztőnél te választod meg.'],
+          ['Készíthetek saját témákat?', 'Igen. Válassz három színt, vagy vedd őket egy fotóból, majd állítsd be a fényt, a méretet és a buborékokat: üvegből, vagy vízben felszálló levegőből. Annyi témát tarthatsz meg, amennyit szeretnél. 21 már készen van.'],
+          ['Ez csak egy ébresztőóra?', 'Nem. Van benne világóra, időzítő és körmérős stopper is.'],
+          ['Milyen telefonokon működik?', 'Android 8.0 vagy újabb rendszerű telefonokon. iPhone-ra nincs változat.'],
 ['Honnan tölthetem le?', 'A Google Playről.'],
 ['Működik offline?', 'Igen. Az Arise teljesen offline fut, és nem igényel fiókot.'],
 ['Szólnak az ébresztők Ne zavarj módban?', 'Igen. Az ébresztők úgy vannak beállítva, hogy Ne zavarj módban is szóljanak.'],

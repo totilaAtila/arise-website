@@ -1,7 +1,9 @@
 {
   "rewrites": [
-    { "source": "/privacy", "destination": "/index.html" },
-    { "source": "/privacy-policy", "destination": "/index.html" },
+    { "source": "/:lang(de|fr|lv|lt|hu|pl|ro|ru)", "destination": "/:lang/index.html" },
+    { "source": "/:lang(de|fr|lv|lt|hu|pl|ro|ru)/privacy", "destination": "/:lang/privacy/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/privacy-policy", "destination": "/privacy/index.html" },
     { "source": "/((?!.well-known/).*)", "destination": "/index.html" }
   ]
 }

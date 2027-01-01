@@ -4,8 +4,12 @@ Official landing page and Privacy Policy site for **Arise — Alarm Clock for An
 
 ## Stack
 
-Static **HTML + CSS + vanilla JS (ES modules)**. No React, no Vite, **no build step** — the
+Static **HTML + CSS + vanilla JS (ES modules)**. No React, no Vite, and **no build step on Vercel** — the
 files are served exactly as they are in the repo.
+
+**After any change in `src/`, run `node tools/prerender.mjs` and commit the result.** It needs Chrome
+and writes one finished HTML file per page and language, so that search engines and AI assistants that
+do not run JavaScript can read the text. Never edit those files by hand.
 
 ## Local development
 
@@ -20,13 +24,15 @@ npx serve .
 ## Deployment
 
 Vercel serves the repo as-is; there is no build command and no output directory.
-`vercel.json` rewrites everything except `/.well-known/` to `index.html`, which is what makes
-the client-side routes below resolve.
+`vercel.json` maps each address to its own HTML file; anything unknown except `/.well-known/` gets
+`index.html`.
 
 ## Layout
 
 ```
-index.html          static markup (semantic HTML, no framework)
+src/page.html       template of every page (semantic HTML, no framework)
+tools/prerender.mjs writes index.html, privacy/, <code>/, <code>/privacy/ and sitemap.xml, with the
+                    titles, hreflang links and structured data for search engines
 src/styles.css      all styles, two themes via [data-theme]
 src/app.js          i18n, theme, language, routing, gallery, FAQ, scroll indicator
 src/i18n/index.js   language list, detection, permission codes, translations map
@@ -41,10 +47,11 @@ object at the top of `src/app.js`.
 ## Behaviour
 
 - **Theme** — default dark (Nightfall), persisted in `localStorage['arise-theme']`.
-- **Language** — resolved in this order: `?lang=de` in the URL → `localStorage['arise-lang']`
+- **Language** — resolved in this order: `?lang=de` in the URL → the address (`/de`) → `localStorage['arise-lang']`
   → the device languages from `navigator.languages`, in the user's own priority order →
   English. Regional tags fold to their base language (`de-AT` → `de`, `fr-CA` → `fr`).
-- **Routes** — `/` and `/privacy` (plus the legacy `/privacy-policy`) are real, linkable URLs,
+- **Routes** — `/` and `/privacy` (plus the legacy `/privacy-policy`), and the same under each
+  language (`/de`, `/de/privacy`), are real, linkable URLs,
   resolved by `routeFromPath()` on load and by `history.pushState` when navigating. Browser
   back/forward works and any `?lang=` query is preserved. The privacy URL is the one published
   on Google Play, so it must keep resolving directly to the policy.
@@ -67,6 +74,7 @@ single texts and **arrays** for repeating blocks:
 - `who[]`             → `[title, text, [point, …]]` (order matches `MORNINGS` in `app.js`)
 - `theme_names[]`     → theme names as the app shows them (order matches `THEME_SHOTS`)
 - `faqs[]`            → `[question, answer]`
+- `meta_title`, `meta_desc` → what search engines show for the page
 - `perms[]`           → purpose text (order matches `PERMISSION_CODES`)
 
 Icon names are **structure, not copy** — index 0 of `why[]`, `cards[]` and every `groups[][]`

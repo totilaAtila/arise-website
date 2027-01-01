@@ -1,6 +1,8 @@
 // Arise — Romanian (Română) copy.
 // Structure must stay identical across every language file (see src/i18n/index.js).
 export default {
+    meta_title: 'Arise: ceas deșteptător gratuit pentru Android, fără reclame',
+    meta_desc: 'Ceas deșteptător gratuit pentru Android: sunet care crește încet, sarcini de trezire pentru cei care dorm adânc și 21 de teme sau tema ta. Fără reclame, fără cont, offline.',
 nav_features: 'Funcții', nav_gallery: 'Galerie', nav_privacy: 'Confidențialitate', nav_faq: 'Întrebări',
 nav_home: 'Acasă', nav_policy: 'Politică', nav_permissions: 'Permisiuni', nav_contact: 'Contact',
 theme_label: 'Temă', theme_dark: 'Nightfall', theme_light: 'Aurora',
@@ -102,7 +104,12 @@ cards: [
 faq_eyebrow: 'Întrebări', faq_title: 'Întrebări și răspunsuri.', faq_sub: 'Ce se întreabă cel mai des.',
 faqs: [
 ['Aplicația este gratuită?', 'Da. Toate funcțiile sunt gratuite, fără reclame și fără abonament.'],
+          ['De ce Arise și nu alt ceas deșteptător?', 'O singură aplicație gratuită te trezește blând sau se asigură că te ridici cu adevărat, iar tu hotărăști cum arată. Nu are reclame, nu cere cont și nu are acces la internet.'],
 ['Nu mă trezesc la alarmă. Mă ajută?', 'Alege cocoșul și pornește o sarcină de trezire. Alarma sună până când rezolvi trei adunări, scuturi telefonul sau atingi numerele în ordine. Amânarea merge oricând.'],
+          ['Poate crește sunetul încet?', 'Da. Începe aproape în șoaptă și crește în 30 până la 90 de secunde. Tu alegi durata, pentru fiecare alarmă.'],
+          ['Pot să-mi fac propriile teme?', 'Da. Alegi trei culori sau le iei dintr-o fotografie, apoi reglezi lumina, mărimea și bulele: de sticlă sau de aer, care urcă prin apă. Păstrezi oricâte teme vrei. 21 sunt gata de folosit.'],
+          ['Este doar un ceas deșteptător?', 'Nu. Are și ceas mondial, timer și cronometru cu ture.'],
+          ['Pe ce telefoane merge?', 'Pe telefoane cu Android 8.0 sau mai nou. Nu există versiune pentru iPhone.'],
 ['De unde o pot descărca?', 'Din Google Play.'],
 ['Funcționează offline?', 'Da. Arise rulează complet offline și nu are nevoie de cont.'],
 ['Alarmele sună în modul Nu deranja?', 'Da. Alarmele sunt setate să sune și în modul Nu deranja.'],

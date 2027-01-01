@@ -1,6 +1,8 @@
 // Arise — Lithuanian (Lietuvių) copy.
 // Structure must stay identical across every language file (see src/i18n/index.js).
 export default {
+    meta_title: 'Arise: nemokamas Android žadintuvas be reklamų',
+    meta_desc: 'Nemokamas Android žadintuvas: garsas stiprėja lėtai, pabudimo užduotys kietai miegantiems ir 21 tema arba tavo sukurta. Be reklamų, be paskyros, veikia be interneto.',
 nav_features: 'Funkcijos', nav_gallery: 'Galerija', nav_privacy: 'Privatumas', nav_faq: 'DUK',
 nav_home: 'Pradžia', nav_policy: 'Politika', nav_permissions: 'Leidimai', nav_contact: 'Kontaktai',
 theme_label: 'Tema', theme_dark: 'Nightfall', theme_light: 'Aurora',
@@ -102,7 +104,12 @@ cards: [
 faq_eyebrow: 'DUK', faq_title: 'Klausimai ir atsakymai.', faq_sub: 'Tai, ko klausiama dažniausiai.',
 faqs: [
 ['Ar programėlė nemokama?', 'Taip. Visos funkcijos nemokamos, be reklamų ir be prenumeratos.'],
+          ['Kodėl rinktis Arise, o ne kitą žadintuvą?', 'Viena nemokama programėlė pažadina švelniai arba pasirūpina, kad tikrai atsikeltum, o jos išvaizdą kuri tu. Ji nerodo reklamų, nereikalauja paskyros ir neturi prieigos prie interneto.'],
 ['Pramiegu žadintuvus. Ar tai padės?', 'Pasirink gaidį ir įjunk pabudimo užduotį. Žadintuvas skambės, kol išspręsi tris sudėties veiksmus, papurtysi telefoną arba paliesi skaičius iš eilės. Snausti galima visada.'],
+          ['Ar garsas gali stiprėti lėtai?', 'Taip. Jis prasideda beveik negirdimai ir sustiprėja per 30–90 sekundžių. Trukmę pasirenki kiekvienam žadintuvui.'],
+          ['Ar galiu kurti savo temas?', 'Taip. Pasirink tris spalvas arba paimk jas iš nuotraukos, tada nustatyk šviesą, dydį ir burbulus: stiklo arba oro, kylančius vandenyje. Gali išsaugoti tiek temų, kiek nori. 21 jau paruošta.'],
+          ['Ar tai tik žadintuvas?', 'Ne. Dar yra pasaulio laikrodis, laikmatis ir chronometras su ratais.'],
+          ['Kokiuose telefonuose ji veikia?', 'Telefonuose su „Android 8.0“ ar naujesne versija. „iPhone“ versijos nėra.'],
 ['Kur ją atsisiųsti?', '„Google Play“ parduotuvėje.'],
 ['Ar veikia be interneto?', 'Taip. Arise veikia visiškai be interneto ir paskyros nereikia.'],
 ['Ar žadintuvai skambės įjungus „Netrukdyti“?', 'Taip. Žadintuvai nustatyti skambėti ir įjungus „Netrukdyti“.'],

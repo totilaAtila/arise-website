@@ -1,6 +1,8 @@
 // Arise — English copy.
 // Structure must stay identical across every language file (see src/i18n/index.js).
 export default {
+    meta_title: 'Arise: free alarm clock for Android, no ads',
+    meta_desc: 'Free Android alarm clock: a gentle wake-up that slowly grows, wake-up tasks for heavy sleepers and 21 themes, or your own. No ads, no account, works offline.',
     nav_features: 'Features', nav_gallery: 'Gallery', nav_privacy: 'Privacy', nav_faq: 'FAQ',
     nav_home: 'Home', nav_policy: 'Policy', nav_permissions: 'Permissions', nav_contact: 'Contact',
     theme_label: 'Theme', theme_dark: 'Nightfall', theme_light: 'Aurora',
@@ -102,7 +104,12 @@ export default {
     faq_eyebrow: 'FAQ', faq_title: 'Questions & answers.', faq_sub: 'The things people ask most.',
     faqs: [
           ['Is the app free?', 'Yes. Every feature is free, with no ads and no subscription.'],
+          ['Why choose Arise over another alarm clock?', 'One free app can wake you gently or make sure you really get up, and you can design how it looks. It shows no ads, needs no account and has no access to the internet.'],
           ['I sleep through alarms. Will this help?', 'Choose the rooster and turn on a wake-up task. The alarm then keeps ringing until you solve three sums, shake the phone or tap the numbers in order. Snooze always works.'],
+          ['Can the alarm get louder slowly?', 'Yes. It starts almost silent and rises over 30 to 90 seconds. You choose how long, for each alarm.'],
+          ['Can I make my own themes?', 'Yes. Choose three colours, or take them from a photo, then set the light, the size and the bubbles: glass, or air rising through water. Keep as many themes as you like. 21 are ready to use.'],
+          ['Is it only an alarm clock?', 'No. It also has a world clock, a timer and a stopwatch with laps.'],
+          ['Which phones does it work on?', 'Phones with Android 8.0 or newer. There is no iPhone version.'],
           ['Where can I download it?', 'On Google Play.'],
           ['Does it work offline?', 'Yes. Arise runs fully offline and needs no account.'],
           ['Will alarms ring in Do Not Disturb?', 'Yes. Alarms are set to sound through Do Not Disturb.'],
